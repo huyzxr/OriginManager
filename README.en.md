@@ -10,7 +10,7 @@
 <br>
 ![Android 11+](https://img.shields.io/badge/Android-11%2B-34C759?style=flat-square&logo=android&logoColor=white)
 ![Root](https://img.shields.io/badge/Root-SukiSU%20%7C%20KernelSU%20%7C%20Magisk-FF9500?style=flat-square)
-![Size](https://img.shields.io/badge/APK-~46%20KB-8E5CFF?style=flat-square)
+![Size](https://img.shields.io/badge/APK-~49%20KB-8E5CFF?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
 ### [⬇️ Download latest APK](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Website](https://huyzxr.github.io/OriginManager/) · [🧩 Thermal Killer module](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
@@ -19,7 +19,7 @@
 
 ---
 
-**OriginManager** is the **simplest** clock tuner for rooted vivo / iQOO phones running OriginOS (Snapdragon). One screen, no ads, no third-party libraries, only about **46 KB**.
+**OriginManager** is the **simplest** clock tuner for rooted vivo / iQOO phones running OriginOS (Snapdragon). One screen, no ads, no third-party libraries, only about **49 KB**.
 
 > 📱 Tested on **iQOO Z9 Turbo** (Snapdragon 8s Gen 3 · OriginOS · Android 16) with **SukiSU (KernelSU)**.
 
@@ -83,6 +83,12 @@ All changes live in RAM (`/sys`) — nothing is written to system partitions. A 
 <summary><b>Does locking Minimum = Maximum drain the battery?</b></summary>
 
 Yes. CPU/GPU run flat out even when idle, so the phone gets warmer and drains much faster. Keep the minimum low for daily use; the module has a quick 🎮 Gaming / 🔋 Power saving switch.
+</details>
+
+<details>
+<summary><b>The app says "Thermal Killer module … is outdated"?</b></summary>
+
+The app needs module **v2.9.14 or newer** to save clocks and the bus lock into the module. With an older module the app still sets clocks directly, but the module may pull them back. Get the new module from the [Thermal Killer releases](https://github.com/huyzxr/vivo-iqoo-thermal-killer/releases/latest) or tap update in your root manager.
 </details>
 
 <details>

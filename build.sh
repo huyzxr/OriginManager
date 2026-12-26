@@ -6,8 +6,8 @@ SDK=${ANDROID_HOME:-/opt/antigem/android-sdk}
 BT=$SDK/build-tools/36.0.0
 JAR=$SDK/platforms/android-36/android.jar
 RES_JAR=$SDK/platforms/android-28/android.jar   # aapt2 2.19 (Debian) không đọc được bảng tài nguyên API 36
-VER_CODE=5
-VER_NAME=1.4
+VER_CODE=6
+VER_NAME=1.5
 OUT=build
 rm -rf "$OUT"; mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
 

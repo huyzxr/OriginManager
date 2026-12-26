@@ -66,7 +66,9 @@ public class MainActivity extends Activity {
             " read t < $z/type 2>/dev/null\n" +
             " case \"$t\" in cpuss-0|cpuss-1|gpuss-0|msm-skin-therm) echo \"tz_$t=$z/temp\" ;; esac\n" +
             "done\n" +
-            "[ -d " + MODDIR + " ] && [ ! -f " + MODDIR + "/disable ] && echo \"mod=1\"\n" +
+            "[ -d " + MODDIR + " ] && [ ! -f " + MODDIR + "/disable ] && echo \"mod=1\" && " +
+            "echo \"modver=$(grep -m1 '^versionCode=' " + MODDIR + "/module.prop | cut -d= -f2) " +
+            "$(grep -m1 '^version=' " + MODDIR + "/module.prop | cut -d= -f2)\"\n" +
             "echo \"conf=$(tr '\\n' ' ' < " + CONF + " 2>/dev/null)\"\n" +
             "echo \"saved=$(tr '\\n' ' ' < " + SAVED + " 2>/dev/null)\"\n" +
             "for b in DDR LLCC L3; do [ -r " + BUS + "/$b/hw_max_freq ] && " +
@@ -101,6 +103,11 @@ public class MainActivity extends Activity {
     private Spinner gMax, gMin;
     private final Map<String, String> tz = new HashMap<>();
     private boolean modPresent, modKeep;
+    // module cũ (< v2.9.14, versionCode 43) chưa có --save-clocks / --bus-lock:
+    // gọi vào sẽ không trả lời mà còn khởi động lại tiến trình nền → coi như không có module
+    private static final int MOD_MIN_CODE = 43;
+    private boolean modOld;
+    private String modOldVer = "";
     private String refreshCmd = "";
 
     private float dp;
@@ -214,6 +221,8 @@ public class MainActivity extends Activity {
         hasGpu = false;
         modPresent = false;
         modKeep = false;
+        modOld = false;
+        long modCode = 0;
         Cluster c = null;
         for (String line : out.split("\n")) {
             int i = line.indexOf('=');
@@ -235,6 +244,12 @@ public class MainActivity extends Activity {
                 case "gmin": gpuMin = num(v); break;
                 case "gmodel": gpuModel = v; break;
                 case "mod": modPresent = true; break;
+                case "modver": {
+                    String[] a = v.split("\\s+", 2);
+                    modCode = num(a[0]);
+                    modOldVer = a.length > 1 ? a[1] : "";
+                    break;
+                }
                 case "conf": modKeep = !v.contains("clock_keep=0"); break;
                 case "buslock": busLock = v.equals("1"); break;
                 case "saved":
@@ -252,6 +267,7 @@ public class MainActivity extends Activity {
                     }
             }
         }
+        if (modPresent && modCode < MOD_MIN_CODE) { modPresent = false; modOld = true; }
         // Danh sách xung = có sẵn ∪ boost ∪ min/max phần cứng (mức cao nhất thường không nằm trong "available")
         for (Cluster x : clusters) {
             TreeSet<Long> set = new TreeSet<>();
@@ -412,6 +428,8 @@ public class MainActivity extends Activity {
     }
 
     private String noteText() {
+        if (modOld)
+            return I18n.t("note_old", "v", modOldVer.isEmpty() ? "?" : modOldVer);
         if (modPresent && modKeep)
             return I18n.t("note_keep");
         if (modPresent)
@@ -523,7 +541,7 @@ public class MainActivity extends Activity {
                     sw.setOnCheckedChangeListener(null);
                     sw.setChecked(!on);
                     sw.setOnCheckedChangeListener((v, c) -> setBusLock(c, sw));
-                    toast(I18n.t("change_fail", "e", res == null ? I18n.t("root_lost") : res));
+                    toast(I18n.t("change_fail", "e", res == null ? I18n.t("root_lost") : res.isEmpty() ? I18n.t("no_reply") : res));
                 }
             });
         });
@@ -669,6 +687,7 @@ public class MainActivity extends Activity {
                     else if ("OK_NODAEMON".equals(saveRes)) what = I18n.t("saved_nodaemon", "a", what);
                     else what = I18n.t("save_fail", "a", what, "e", saveRes == null ? "?" : saveRes);
                 }
+                if (modOld) what = I18n.t("old_short", "a", what);
                 if (bad.isEmpty()) toast(what);
                 else toast(I18n.t("held", "a", what, "e", String.join(", ", bad)));
             });

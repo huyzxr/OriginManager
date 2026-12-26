@@ -10,7 +10,7 @@
 <br>
 ![Android 11+](https://img.shields.io/badge/Android-11%2B-34C759?style=flat-square&logo=android&logoColor=white)
 ![Root](https://img.shields.io/badge/Root-SukiSU%20%7C%20KernelSU%20%7C%20Magisk-FF9500?style=flat-square)
-![Dung lượng](https://img.shields.io/badge/APK-~46%20KB-8E5CFF?style=flat-square)
+![Dung lượng](https://img.shields.io/badge/APK-~49%20KB-8E5CFF?style=flat-square)
 ![Ngôn ngữ](https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
 ### [⬇️ Tải APK mới nhất](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Trang giới thiệu](https://huyzxr.github.io/OriginManager/) · [🧩 Module Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
@@ -19,7 +19,7 @@
 
 ---
 
-**OriginManager** là app chỉnh xung nhịp **đơn giản nhất** cho máy vivo / iQOO chạy OriginOS (Snapdragon) đã root. Một màn hình duy nhất, không quảng cáo, không thư viện ngoài, chỉ khoảng **46 KB**.
+**OriginManager** là app chỉnh xung nhịp **đơn giản nhất** cho máy vivo / iQOO chạy OriginOS (Snapdragon) đã root. Một màn hình duy nhất, không quảng cáo, không thư viện ngoài, chỉ khoảng **49 KB**.
 
 > 📱 Thử nghiệm trên **iQOO Z9 Turbo** (Snapdragon 8s Gen 3 · OriginOS · Android 16) với **SukiSU (KernelSU)**.
 
@@ -83,6 +83,12 @@ Mọi thay đổi chỉ nằm trong RAM (`/sys`), không ghi vào phân vùng h�
 <summary><b>Khoá Tối thiểu = Tối đa có tốn pin không?</b></summary>
 
 Có. CPU/GPU luôn chạy hết công suất kể cả khi để không, máy nóng và tốn pin hơn nhiều. Nên để Tối thiểu thấp khi dùng hằng ngày; module có nút chuyển nhanh 🎮 Chơi game / 🔋 Tiết kiệm.
+</details>
+
+<details>
+<summary><b>App báo "Module Thermal Killer … đã cũ"?</b></summary>
+
+App cần module **v2.9.14 trở lên** để lưu mức xung và khoá bus vào module. Với module cũ hơn, app vẫn chỉnh xung trực tiếp nhưng module có thể kéo xung về mức cũ. Tải module mới ở [Releases của Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer/releases/latest) hoặc bấm cập nhật trong trình quản lý root.
 </details>
 
 <details>

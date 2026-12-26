@@ -61,6 +61,13 @@ final class I18n {
                 "The Thermal Killer module is in Power saving mode (clocks not kept): vivo may change them back. Switch to 🎮 Gaming in the module's WebUI to keep these clocks.",
                 "Thermal Killer 模块处于省电模式（不保持频率）：vivo 可能会改回频率。在模块 WebUI 中切换到 🎮 游戏模式即可保持。",
                 "Модуль Thermal Killer в режиме «Экономия» (частоты не удерживаются): vivo может вернуть их. Включите 🎮 «Игры» в WebUI модуля, чтобы сохранить их.");
+        p("note_old", "Module Thermal Killer {v} đã cũ: app chưa lưu được xung vào module và module có thể kéo xung về mức cũ. Hãy cập nhật module lên v2.9.14 trở lên.",
+                "Thermal Killer module {v} is outdated: the app can't save clocks to it and it may pull clocks back. Please update the module to v2.9.14 or newer.",
+                "Thermal Killer 模块 {v} 版本过旧：应用无法把频率保存到模块，模块还可能把频率改回去。请将模块更新到 v2.9.14 或更高版本。",
+                "Модуль Thermal Killer {v} устарел: приложение не может сохранить в него частоты, и он может вернуть старые. Обновите модуль до v2.9.14 или новее.");
+        p("old_short", "{a} — module cũ, hãy cập nhật lên v2.9.14+", "{a} — module outdated, update to v2.9.14+",
+                "{a} — 模块过旧，请更新到 v2.9.14+", "{a} — модуль устарел, обновите до v2.9.14+");
+        p("no_reply", "không có phản hồi", "no response", "无响应", "нет ответа");
         p("note_nomod", "Mức xung sẽ về mặc định sau khi khởi động lại máy.",
                 "Clocks reset to default after a reboot.", "重启后频率将恢复默认。",
                 "После перезагрузки частоты вернутся к стандартным.");
