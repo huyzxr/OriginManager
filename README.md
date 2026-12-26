@@ -1,46 +1,108 @@
-# OriginManager
+<div align="center">
 
-<p align="center"><img src="art/icon-preview.png" width="320" alt="OriginManager icon"></p>
+<img src="art/banner.png" alt="OriginManager — chỉnh xung CPU · GPU · Bus bộ nhớ cho vivo / iQOO" width="100%">
 
-App chỉnh xung nhịp CPU/GPU **đơn giản nhất** cho máy vivo / iQOO chạy OriginOS (Snapdragon) đã root — một màn hình, không quảng cáo, không thư viện ngoài (~40 KB).
+**Tiếng Việt** · [English](README.en.md)
 
-> Thử nghiệm trên **iQOO Z9 Turbo (Snapdragon 8s Gen 3, OriginOS)** với SukiSU (KernelSU). Cần quyền root.
+[![Phiên bản](https://img.shields.io/github/v/release/huyzxr/OriginManager?style=for-the-badge&color=6A45FF&label=Phi%C3%AAn%20b%E1%BA%A3n)](https://github.com/huyzxr/OriginManager/releases/latest)
+[![Lượt tải](https://img.shields.io/github/downloads/huyzxr/OriginManager/total?style=for-the-badge&color=2D6BFF&label=L%C6%B0%E1%BB%A3t%20t%E1%BA%A3i)](https://github.com/huyzxr/OriginManager/releases)
+[![Giấy phép](https://img.shields.io/github/license/huyzxr/OriginManager?style=for-the-badge&color=B43CF0&label=Gi%E1%BA%A5y%20ph%C3%A9p)](LICENSE)
+<br>
+![Android 11+](https://img.shields.io/badge/Android-11%2B-34C759?style=flat-square&logo=android&logoColor=white)
+![Root](https://img.shields.io/badge/Root-SukiSU%20%7C%20KernelSU%20%7C%20Magisk-FF9500?style=flat-square)
+![Dung lượng](https://img.shields.io/badge/APK-~46%20KB-8E5CFF?style=flat-square)
+![Ngôn ngữ](https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
-## Tính năng
+### [⬇️ Tải APK mới nhất](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Trang giới thiệu](https://huyzxr.github.io/OriginManager/) · [🧩 Module Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
 
-- **CPU theo từng cụm** (tiết kiệm / hiệu năng / Prime): xung hiện tại cập nhật mỗi giây, chọn **Tối đa / Tối thiểu / Governor**. Tự bổ sung mức boost cao nhất (vd. 2803 / 3014 MHz) vốn không nằm trong `scaling_available_frequencies`.
-- **GPU Adreno**: Tối đa / Tối thiểu.
-- **Bus bộ nhớ** (DDR / LLCC / L3): xem tốc độ hiện tại, công tắc **khóa ở mức cao nhất** (không ép xung — vẫn trong dải chip cho phép).
-- Nhiệt độ CPU / GPU / vỏ máy / pin trực tiếp.
-- Nút **Áp dụng** (đọc lại để báo mức nào bị hệ thống chặn) và **Mặc định**.
-- Thẻ **Tác giả** (avatar GitHub tự đồng bộ) và **Nguồn GitHub** (báo khi có bản mới).
-- Giao diện sáng / tối theo hệ thống.
+</div>
 
-## Dùng cùng module Thermal Killer
+---
 
-Khi cài module [vivo/iQOO Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer) (v2.9.14+):
+**OriginManager** là app chỉnh xung nhịp **đơn giản nhất** cho máy vivo / iQOO chạy OriginOS (Snapdragon) đã root. Một màn hình duy nhất, không quảng cáo, không thư viện ngoài, chỉ khoảng **46 KB**.
 
-- Bấm **Áp dụng** → app gửi đúng mức bạn chọn cho module (`service.sh --save-clocks`) → module **giữ đúng mức đó**, kể cả sau khi root lại. Không còn lưu nhầm sàn min bị vivo nâng tạm khi chạm màn hình.
-- **Khóa bus bộ nhớ** do module giữ (`--bus-lock`): tự thả khi tắt màn hình và ở chế độ 🔋 Tiết kiệm.
+> 📱 Thử nghiệm trên **iQOO Z9 Turbo** (Snapdragon 8s Gen 3 · OriginOS · Android 16) với **SukiSU (KernelSU)**.
 
-Không có module: mức xung vẫn áp dụng được nhưng về mặc định sau khi khởi động lại.
+## ✨ Tính năng
 
-## Cài đặt
+| | |
+| :--- | :--- |
+| 🧠 **CPU theo từng cụm** | Cụm tiết kiệm / hiệu năng / Prime: xung hiện tại cập nhật mỗi giây, chọn **Tối đa · Tối thiểu · Governor**. Tự bổ sung mức boost cao nhất (vd. 2803 / 3014 MHz) vốn không có trong `scaling_available_frequencies`. |
+| 🎮 **GPU Adreno** | Tối đa / Tối thiểu theo bảng xung của GPU. |
+| ⚡ **Bus bộ nhớ** | Xem tốc độ RAM (DDR), bộ đệm LLCC và L3. Công tắc **khoá ở mức cao nhất** để khung hình đều hơn — không ép xung, vẫn trong dải chip cho phép. |
+| 🌡️ **Nhiệt độ trực tiếp** | CPU · GPU · vỏ máy · pin. |
+| ✅ **Áp dụng an toàn** | Đọc lại sau khi ghi và báo mức nào bị hệ thống chặn; nút **Mặc định** mở lại toàn bộ dải xung. |
+| 🌐 **4 ngôn ngữ** | Tiếng Việt · English · 中文 · Русский — đổi ngay bằng nút 🌐, tự chọn theo ngôn ngữ máy. |
+| 👤 **Tác giả & nguồn** | Avatar GitHub tự đồng bộ, báo khi có bản mới. |
+| 🌓 **Sáng / tối** | Theo giao diện hệ thống. |
 
-1. Tải `OriginManager-vX.Y.apk` ở [Releases](https://github.com/huyzxr/OriginManager/releases) và cài.
-2. Mở **SukiSU / KernelSU / Magisk → Siêu người dùng** → cấp root cho **OriginManager**.
-3. Mở app (nếu báo chưa có root thì bấm **Thử lại**).
+## 🧩 Dùng cùng module Thermal Killer
 
-## Build
+OriginManager phát huy tối đa khi cài cùng module **[vivo/iQOO Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)** (v2.9.14+):
+
+| Không có module | Có module |
+| :--- | :--- |
+| Mức xung áp dụng được nhưng vivo (PEM, FAS, thermal…) có thể kéo lại | Module tắt các cơ chế bóp xung của vivo và **giữ đúng mức bạn chọn** |
+| Mất sau khi khởi động lại | Tự áp lại sau khi root lại |
+| Khoá bus chỉ giữ tới khi khởi động lại | Khoá bus do module giữ, **tự thả khi tắt màn hình** và ở chế độ 🔋 Tiết kiệm |
+
+Bấm **Áp dụng** → app gửi đúng mức bạn chọn cho module (`service.sh --save-clocks`), không còn lưu nhầm sàn xung bị vivo nâng tạm khi chạm màn hình.
+
+## 📥 Cài đặt
+
+1. Tải **`OriginManager-vX.Y.apk`** ở [Releases](https://github.com/huyzxr/OriginManager/releases/latest) và cài như app thường.
+2. Mở **SukiSU / KernelSU / Magisk → Siêu người dùng** → cấp quyền root cho **OriginManager**.
+3. Mở app. Nếu báo *Chưa có quyền root* thì bấm **Thử lại**.
+
+## ❓ Câu hỏi thường gặp
+
+<details>
+<summary><b>App có ép xung vượt mức của chip không?</b></summary>
+
+Không. Bảng xung do firmware Qualcomm cấp; mức cao nhất trong bảng là mức thiết kế của chip. App chỉ cho bạn chọn trong dải đó và không cho hệ thống tự hạ xuống. Muốn vượt mức phải có kernel riêng (cần mở khoá bootloader).
+</details>
+
+<details>
+<summary><b>Có an toàn không? Khởi động lại thì sao?</b></summary>
+
+Mọi thay đổi chỉ nằm trong RAM (`/sys`), không ghi vào phân vùng hệ thống. Khởi động lại máy là về mặc định — trừ khi bạn dùng module Thermal Killer để giữ mức xung.
+</details>
+
+<details>
+<summary><b>Khoá Tối thiểu = Tối đa có tốn pin không?</b></summary>
+
+Có. CPU/GPU luôn chạy hết công suất kể cả khi để không, máy nóng và tốn pin hơn nhiều. Nên để Tối thiểu thấp khi dùng hằng ngày; module có nút chuyển nhanh 🎮 Chơi game / 🔋 Tiết kiệm.
+</details>
+
+<details>
+<summary><b>App có thu thập dữ liệu không?</b></summary>
+
+Không. App chỉ gọi GitHub API công khai để lấy avatar, thông tin tác giả và bản phát hành mới nhất.
+</details>
+
+## 🛠️ Build từ mã nguồn
 
 Không cần Gradle — chỉ cần JDK 17+ và Android SDK (build-tools 36, platform 36 + 28):
 
 ```sh
+git clone https://github.com/huyzxr/OriginManager.git
+cd OriginManager
 ./build.sh          # → dist/OriginManager-vX.Y.apk
 ```
 
-Lần đầu `build.sh` tự tạo khóa ký trong `keystore/` (đã nằm trong `.gitignore`, **giữ lại** để các bản sau cài đè được).
+<sub>Quy trình: <code>aapt2</code> → <code>javac</code> → <code>d8</code> → <code>apksigner</code>. Lần đầu <code>build.sh</code> tự tạo khóa ký trong <code>keystore/</code> (đã nằm trong <code>.gitignore</code>).</sub>
 
-## Tác giả
+## 👤 Tác giả
 
-**[@huyzxr](https://github.com/huyzxr)** · Giấy phép [MIT](LICENSE)
+<table>
+  <tr>
+    <td><a href="https://github.com/huyzxr"><img src="https://github.com/huyzxr.png?size=160" width="80" alt="huyzxr"></a></td>
+    <td><b><a href="https://github.com/huyzxr">@huyzxr</a></b><br>OriginManager · <a href="https://github.com/huyzxr/vivo-iqoo-thermal-killer">vivo/iQOO Thermal Killer</a></td>
+  </tr>
+</table>
+
+Nếu thấy hữu ích, hãy tặng repo một ⭐ nhé!
+
+## 📄 Giấy phép
+
+Phát hành theo giấy phép [MIT](LICENSE).

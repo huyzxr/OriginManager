@@ -11,6 +11,8 @@ import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewOutlineProvider;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -31,7 +33,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Thẻ "Tác giả" + "Nguồn" lấy trực tiếp từ GitHub.
+ * Thẻ "Tác giả" + "Nguồn GitHub" lấy trực tiếp từ GitHub.
  * Tự đồng bộ mỗi 5 phút và mỗi lần mở lại app; dùng ETag (304 không tính vào giới hạn API);
  * lưu tạm JSON + avatar để vẫn hiện khi mất mạng.
  */
@@ -40,6 +42,8 @@ final class About {
     static final String REPO = "OriginManager";
     static final String MODULE_REPO = "vivo-iqoo-thermal-killer";
     private static final long PERIOD_MS = 5 * 60 * 1000;
+    private static final int[] BRAND = {0xFF2D6BFF, 0xFF6A45FF, 0xFFB43CF0};   // cùng màu icon app
+    private static final int C_PURPLE = 0xFF8E5CFF;
 
     private final MainActivity a;
     private final SharedPreferences prefs;
@@ -53,9 +57,10 @@ final class About {
     private long syncedAt;
     private boolean running, fetching;
 
-    // các view của lần dựng gần nhất
+    // view của lần dựng gần nhất
     private ImageView vAvatar;
-    private TextView vName, vLogin, vBio, vStats, vRepo, vRel, vRelBadge, vModule, vSync;
+    private TextView vInitial, vName, vLogin, vBio, vRepos, vFollowers, vFollowing;
+    private TextView vRepo, vRel, vRelBadge, vModule, vSync;
 
     About(MainActivity activity) {
         a = activity;
@@ -110,7 +115,7 @@ final class About {
             Bitmap av = null;
             if (u != null) {
                 String url = u.optString("avatar_url", "");
-                if (!url.isEmpty()) av = fetchAvatar(url + (url.contains("?") ? "&" : "?") + "s=192");
+                if (!url.isEmpty()) av = fetchAvatar(url + (url.contains("?") ? "&" : "?") + "s=240");
             }
             boolean ok = u != null;
             final Bitmap avF = av;
@@ -202,116 +207,231 @@ final class About {
 
     // ------------------------------------------------------------ giao diện
 
-    /** Dựng 2 thẻ (gọi lại mỗi khi màn hình chính dựng lại). */
+    /** Dựng 2 thẻ (gọi lại mỗi khi màn hình chính dựng lại / đổi ngôn ngữ). */
     void addTo(LinearLayout content) {
-        // Tác giả
-        LinearLayout c1 = a.card();
-        c1.addView(a.text("Tác giả", 17, a.cT1, true));
-        LinearLayout row = new LinearLayout(a);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        vAvatar = new ImageView(a);
-        GradientDrawable oval = new GradientDrawable();
-        oval.setShape(GradientDrawable.OVAL);
-        oval.setColor(a.cField);
-        vAvatar.setBackground(oval);
-        vAvatar.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
-        vAvatar.setClipToOutline(true);
-        vAvatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(a.px(60), a.px(60));
-        ap.rightMargin = a.px(14);
-        row.addView(vAvatar, ap);
-        LinearLayout tx = new LinearLayout(a);
-        tx.setOrientation(LinearLayout.VERTICAL);
-        vName = a.text("", 17, a.cT1, true);
-        vLogin = a.text("@" + OWNER, 14, a.cAccent, false);
-        vBio = a.text("", 13, a.cT2, false);
-        vStats = a.text("", 13, a.cT2, false);
-        tx.addView(vName);
-        tx.addView(vLogin);
-        tx.addView(vBio);
-        tx.addView(vStats);
-        row.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
-        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
-        rp.topMargin = a.px(10);
-        c1.addView(row, rp);
-        c1.setOnClickListener(v -> openUrl("https://github.com/" + OWNER));
-        content.addView(c1);
-
-        // Nguồn
-        LinearLayout c2 = a.card();
-        c2.addView(a.text("Nguồn GitHub", 17, a.cT1, true));
-        vRepo = link(c2, "Mã nguồn OriginManager", "https://github.com/" + OWNER + "/" + REPO);
-        vRel = link(c2, "Bản phát hành", "https://github.com/" + OWNER + "/" + REPO + "/releases");
-        vRelBadge = a.text(" Có bản mới ", 12, 0xFFFFFFFF, true);
-        vRelBadge.setBackground(a.roundRect(a.cOk, 8));
-        vRelBadge.setVisibility(View.GONE);
-        LinearLayout relRow = (LinearLayout) vRel.getParent().getParent();
-        relRow.addView(vRelBadge, relRow.getChildCount() - 1);
-        vModule = link(c2, "Module Thermal Killer", "https://github.com/" + OWNER + "/" + MODULE_REPO);
-        vSync = a.text("", 12, a.cT2, false);
-        vSync.setPadding(0, a.px(10), 0, 0);
-        c2.addView(vSync);
-        content.addView(c2);
-
+        content.addView(authorCard());
+        content.addView(sourceCard());
         render();
     }
 
-    private TextView link(LinearLayout card, String title, String url) {
+    private View authorCard() {
+        LinearLayout card = new LinearLayout(a);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(a.roundRect(a.cCard, 18));
+        card.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+        card.setClipToOutline(true);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-1, -2);
+        clp.topMargin = a.px(8);
+        clp.bottomMargin = a.px(12);
+        card.setLayoutParams(clp);
+
+        // dải gradient + nhãn
+        FrameLayout banner = new FrameLayout(a);
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, BRAND);
+        banner.setBackground(g);
+        TextView tag = a.text(I18n.t("author").toUpperCase(I18n.locale()), 11, 0xE6FFFFFF, true);
+        tag.setLetterSpacing(0.12f);
+        FrameLayout.LayoutParams tp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
+        tp.setMargins(0, a.px(12), a.px(16), 0);
+        banner.addView(tag, tp);
+        card.addView(banner, new LinearLayout.LayoutParams(-1, a.px(78)));
+
+        LinearLayout body = new LinearLayout(a);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setPadding(a.px(16), 0, a.px(16), a.px(16));
+        body.setClipChildren(false);
+        body.setClipToPadding(false);
+        card.setClipChildren(false);
+        card.addView(body);
+
+        // avatar (viền màu thẻ, nằm đè lên dải) + nút GitHub bên phải
+        LinearLayout top = new LinearLayout(a);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.BOTTOM);
+        top.setClipChildren(false);
+        top.setClipToPadding(false);
+        FrameLayout ring = new FrameLayout(a);
+        GradientDrawable ringBg = new GradientDrawable();
+        ringBg.setShape(GradientDrawable.OVAL);
+        ringBg.setColor(a.cCard);
+        ring.setBackground(ringBg);
+        int rp = a.px(4);
+        ring.setPadding(rp, rp, rp, rp);
+        FrameLayout inner = new FrameLayout(a);
+        GradientDrawable oval = new GradientDrawable(GradientDrawable.Orientation.TL_BR, BRAND);
+        oval.setShape(GradientDrawable.OVAL);
+        inner.setBackground(oval);
+        inner.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+        inner.setClipToOutline(true);
+        vInitial = a.text(OWNER.substring(0, 1).toUpperCase(Locale.US), 30, 0xFFFFFFFF, true);
+        vInitial.setGravity(Gravity.CENTER);
+        inner.addView(vInitial, new FrameLayout.LayoutParams(-1, -1));
+        vAvatar = new ImageView(a);
+        vAvatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        inner.addView(vAvatar, new FrameLayout.LayoutParams(-1, -1));
+        ring.addView(inner, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(a.px(88), a.px(88));
+        ap.topMargin = -a.px(44);
+        top.addView(ring, ap);
+        top.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1));
+        TextView btn = a.text(I18n.t("view_gh") + "  ↗", 13, a.cAccent, true);
+        btn.setBackground(a.roundRect(soft(a.cAccent), 16));
+        btn.setPadding(a.px(14), a.px(8), a.px(14), a.px(8));
+        btn.setOnClickListener(v -> openUrl("https://github.com/" + OWNER));
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-2, -2);
+        bp.topMargin = a.px(12);
+        top.addView(btn, bp);
+        body.addView(top);
+
+        vName = a.text("", 20, a.cT1, true);
+        vName.setPadding(0, a.px(8), 0, 0);
+        vLogin = a.text("@" + OWNER, 14, a.cT2, false);
+        vBio = a.text("", 14, a.cT1, false);
+        vBio.setPadding(0, a.px(8), 0, 0);
+        vBio.setLineSpacing(0, 1.15f);
+        body.addView(vName);
+        body.addView(vLogin);
+        body.addView(vBio);
+
+        HorizontalScrollView hs = new HorizontalScrollView(a);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        LinearLayout chips = new LinearLayout(a);
+        chips.setOrientation(LinearLayout.HORIZONTAL);
+        vRepos = chip(chips, "📁");
+        vFollowers = chip(chips, "👥");
+        vFollowing = chip(chips, "➕");
+        hs.addView(chips);
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
+        hp.topMargin = a.px(12);
+        body.addView(hs, hp);
+
+        card.setOnClickListener(v -> openUrl("https://github.com/" + OWNER));
+        return card;
+    }
+
+    private TextView chip(LinearLayout parent, String icon) {
+        TextView t = a.text("", 12, a.cT1, false);
+        t.setBackground(a.roundRect(a.cField, 13));
+        t.setPadding(a.px(9), a.px(5), a.px(10), a.px(5));
+        t.setTag(icon);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+        lp.rightMargin = a.px(6);
+        parent.addView(t, lp);
+        return t;
+    }
+
+    private View sourceCard() {
+        LinearLayout card = a.card();
+        card.setPadding(a.px(16), a.px(14), a.px(16), a.px(12));
+        card.addView(a.text(I18n.t("source"), 17, a.cT1, true));
+        vRepo = link(card, "📦", a.cAccent, I18n.t("src_app"), "https://github.com/" + OWNER + "/" + REPO, false);
+        vRel = link(card, "🏷️", a.cOk, I18n.t("src_release"), "https://github.com/" + OWNER + "/" + REPO + "/releases", true);
+        vModule = link(card, "🧩", C_PURPLE, I18n.t("src_module"), "https://github.com/" + OWNER + "/" + MODULE_REPO, true);
+        vSync = a.text("", 12, a.cT2, false);
+        vSync.setPadding(0, a.px(12), 0, 0);
+        card.addView(vSync);
+        return card;
+    }
+
+    private TextView link(LinearLayout card, String icon, int color, String title, String url, boolean sep) {
+        if (sep) {
+            View line = new View(a);
+            line.setBackgroundColor((a.cT2 & 0x00FFFFFF) | 0x26000000);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Math.max(1, a.px(1) / 2));
+            lp.leftMargin = a.px(52);
+            card.addView(line, lp);
+        }
         LinearLayout r = new LinearLayout(a);
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setPadding(0, a.px(10), 0, a.px(2));
+        r.setPadding(0, a.px(10), 0, a.px(10));
+
+        TextView tile = a.text(icon, 18, a.cT1, false);
+        tile.setGravity(Gravity.CENTER);
+        tile.setBackground(a.roundRect(soft(color), 11));
+        LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(a.px(40), a.px(40));
+        ip.rightMargin = a.px(12);
+        r.addView(tile, ip);
+
         LinearLayout tx = new LinearLayout(a);
         tx.setOrientation(LinearLayout.VERTICAL);
-        tx.addView(a.text(title, 15, a.cAccent, false));
+        tx.addView(a.text(title, 15, a.cT1, true));
         TextView sub = a.text("", 13, a.cT2, false);
         tx.addView(sub);
         r.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
-        r.addView(a.text("›", 22, a.cT2, false));
+
+        if (url.endsWith("/releases")) {
+            vRelBadge = a.text(I18n.t("new_badge"), 11, 0xFFFFFFFF, true);
+            vRelBadge.setBackground(a.roundRect(a.cOk, 10));
+            vRelBadge.setPadding(a.px(8), a.px(3), a.px(8), a.px(3));
+            vRelBadge.setVisibility(View.GONE);
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-2, -2);
+            bp.rightMargin = a.px(6);
+            r.addView(vRelBadge, bp);
+        }
+        r.addView(a.text("›", 24, a.cT2, false));
         r.setOnClickListener(v -> openUrl(url));
         card.addView(r);
         return sub;
     }
 
+    private static int soft(int color) {
+        return (color & 0x00FFFFFF) | 0x2E000000;
+    }
+
     private void render() {
         if (vName == null) return;
-        if (avatar != null) vAvatar.setImageBitmap(avatar);
+        if (avatar != null) {
+            vAvatar.setImageBitmap(avatar);
+            vInitial.setVisibility(View.GONE);
+        }
         if (user != null && user.has("login")) {
             String name = user.optString("name", "");
             vName.setText(name.isEmpty() || name.equals("null") ? OWNER : name);
             String bio = user.optString("bio", "");
             vBio.setText(bio.equals("null") ? "" : bio);
             vBio.setVisibility(vBio.getText().length() == 0 ? View.GONE : View.VISIBLE);
-            vStats.setText(user.optInt("public_repos") + " repo · " + user.optInt("followers") + " người theo dõi");
+            setChip(vRepos, I18n.t("repos", "n", user.optInt("public_repos")));
+            setChip(vFollowers, I18n.t("followers", "n", user.optInt("followers")));
+            setChip(vFollowing, I18n.t("following", "n", user.optInt("following")));
+            vFollowers.setVisibility(View.VISIBLE);
+            vFollowing.setVisibility(View.VISIBLE);
         } else {
             vName.setText(OWNER);
             vBio.setVisibility(View.GONE);
-            vStats.setText("Đang tải từ GitHub…");
+            setChip(vRepos, I18n.t("gh_loading"));
+            vFollowers.setVisibility(View.GONE);
+            vFollowing.setVisibility(View.GONE);
         }
         vRepo.setText(repoLine(repo, OWNER + "/" + REPO));
         vModule.setText(repoLine(module, OWNER + "/" + MODULE_REPO));
 
         if (release != null && release.has("tag_name")) {
             String tag = release.optString("tag_name");
-            String when = shortDate(release.optString("published_at"));
-            vRel.setText(tag + (when.isEmpty() ? "" : " · " + when) + " · đang dùng v" + installed);
+            vRel.setText(I18n.t("rel_line", "tag", tag, "date", shortDate(release.optString("published_at")), "v", installed)
+                    .replace(" ·  · ", " · "));
             vRelBadge.setVisibility(newer(tag, installed) ? View.VISIBLE : View.GONE);
         } else {
-            vRel.setText(release == null ? "Đang tải…" : "Chưa có bản phát hành · đang dùng v" + installed);
+            vRel.setText(release == null ? I18n.t("loading") : I18n.t("rel_none", "v", installed));
             vRelBadge.setVisibility(View.GONE);
         }
-        vSync.setText(syncedAt == 0 ? "Avatar & thông tin tự đồng bộ từ GitHub"
-                : "Tự đồng bộ từ GitHub · lần cuối " + new SimpleDateFormat("HH:mm dd/MM", Locale.US).format(new Date(syncedAt)));
+        vSync.setText(syncedAt == 0 ? I18n.t("sync_never")
+                : "● " + I18n.t("sync_at", "t", new SimpleDateFormat("HH:mm · dd/MM", Locale.US).format(new Date(syncedAt))));
+        vSync.setTextColor(syncedAt == 0 ? a.cT2 : a.cOk);
+    }
+
+    private static void setChip(TextView t, String s) {
+        t.setText(t.getTag() + " " + s);
     }
 
     private static String repoLine(JSONObject r, String fallback) {
         if (r == null || !r.has("full_name")) return fallback;
         StringBuilder sb = new StringBuilder();
-        sb.append("★ ").append(r.optInt("stargazers_count")).append(" · fork ").append(r.optInt("forks_count"));
+        sb.append("★ ").append(r.optInt("stargazers_count")).append("  ·  fork ").append(r.optInt("forks_count"));
         JSONObject lic = r.optJSONObject("license");
         if (lic != null && !lic.optString("spdx_id").isEmpty() && !lic.optString("spdx_id").equals("NOASSERTION"))
-            sb.append(" · ").append(lic.optString("spdx_id"));
+            sb.append("  ·  ").append(lic.optString("spdx_id"));
         return sb.toString();
     }
 
@@ -319,7 +439,7 @@ final class About {
         try {
             SimpleDateFormat in = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
             in.setTimeZone(TimeZone.getTimeZone("UTC"));
-            return new SimpleDateFormat("dd/MM/yyyy", Locale.US).format(in.parse(iso));
+            return new SimpleDateFormat(I18n.datePattern(), I18n.locale()).format(in.parse(iso));
         } catch (Exception e) {
             return "";
         }
@@ -348,7 +468,7 @@ final class About {
         try {
             a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (Exception e) {
-            a.toast("Không mở được trình duyệt");
+            a.toast(I18n.t("browser_fail"));
         }
     }
 }

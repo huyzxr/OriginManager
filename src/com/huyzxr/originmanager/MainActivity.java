@@ -39,7 +39,6 @@ public class MainActivity extends Activity {
     private static final String BUS = "/sys/devices/system/cpu/bus_dcvs";
     private static final String BUS_FILE = "/data/adb/.vivo_thermal_killer_bus";
     private static final String[] BUSES = {"DDR", "LLCC", "L3"};
-    private static final String[] BUS_NAMES = {"RAM (DDR)", "Bộ đệm LLCC", "Bộ đệm L3"};
 
     /** Đọc thông tin tĩnh + mức đang áp dụng (chạy lúc mở app và sau mỗi lần áp dụng). */
     private static final String READ_ALL =
@@ -107,7 +106,8 @@ public class MainActivity extends Activity {
     private float dp;
     int cBg, cCard, cT1, cT2, cAccent, cOk, cWarn, cBad, cField;
     private LinearLayout content;
-    private TextView status, temps, note;
+    private TextView status, temps, note, langBtn;
+    private int rootState;   // 0 đang xin, 1 có root, 2 không có
     private boolean resumed, loaded, busy, ticking;
 
     // ------------------------------------------------------------------ vòng đời
@@ -116,6 +116,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         dp = getResources().getDisplayMetrics().density;
+        I18n.init(this);
         cBg = getColor(R.color.bg); cCard = getColor(R.color.card);
         cT1 = getColor(R.color.t1); cT2 = getColor(R.color.t2);
         cAccent = getColor(R.color.accent); cOk = getColor(R.color.ok);
@@ -123,16 +124,24 @@ public class MainActivity extends Activity {
 
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(cBg);
-        scroll.setClipToPadding(false);
+        scroll.setClipToPadding(true);   // không cho nội dung chạy dưới thanh trạng thái
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         int pad = px(16);
         root.setPadding(pad, pad, pad, pad);
         scroll.addView(root);
 
-        TextView title = text("OriginManager", 28, cT1, true);
-        root.addView(title);
-        status = text("Đang xin quyền root…", 13, cT2, false);
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(text("OriginManager", 28, cT1, true), new LinearLayout.LayoutParams(0, -2, 1));
+        langBtn = text("", 14, cAccent, true);
+        langBtn.setBackground(roundRect(cCard, 18));
+        langBtn.setPadding(px(12), px(7), px(12), px(7));
+        langBtn.setOnClickListener(v -> pickLang());
+        top.addView(langBtn);
+        root.addView(top);
+        status = text(I18n.t("root_wait"), 13, cT2, false);
         status.setPadding(0, px(2), 0, px(4));
         root.addView(status);
         temps = text("", 14, cT1, false);
@@ -150,6 +159,7 @@ public class MainActivity extends Activity {
         });
         setContentView(scroll);
         about = new About(this);
+        langBtn.setText("🌐 " + I18n.SHORT[I18n.idx()]);
         load();
     }
 
@@ -307,18 +317,18 @@ public class MainActivity extends Activity {
         Map<String, String> m = kv(out);
         for (Cluster c : clusters) {
             String v = m.get(c.policy);
-            if (v != null && c.cur != null) c.cur.setText(mhz(num(v)) + " MHz");
+            if (v != null && c.cur != null) c.cur.setText(mhz(num(v)) + " " + I18n.mhz());
         }
-        if (gpuCur != null && m.get("gpu") != null) gpuCur.setText((num(m.get("gpu")) / 1000000) + " MHz");
+        if (gpuCur != null && m.get("gpu") != null) gpuCur.setText((num(m.get("gpu")) / 1000000) + " " + I18n.mhz());
         for (Map.Entry<String, TextView> e : busCur.entrySet()) {
             String v = m.get("bcur_" + e.getKey());
-            if (v != null) e.getValue().setText(mhz(num(v)) + " MHz");
+            if (v != null) e.getValue().setText(mhz(num(v)) + " " + I18n.mhz());
         }
         StringBuilder t = new StringBuilder();
-        appendTemp(t, "CPU", m.get("tcpu"), 1000);
-        appendTemp(t, "GPU", m.get("tgpu"), 1000);
-        appendTemp(t, "Vỏ máy", m.get("tskin"), 1000);
-        appendTemp(t, "Pin", m.get("tbat"), 10);
+        appendTemp(t, I18n.t("t_cpu"), m.get("tcpu"), 1000);
+        appendTemp(t, I18n.t("t_gpu"), m.get("tgpu"), 1000);
+        appendTemp(t, I18n.t("t_skin"), m.get("tskin"), 1000);
+        appendTemp(t, I18n.t("t_bat"), m.get("tbat"), 10);
         temps.setText(t.toString());
     }
 
@@ -327,51 +337,53 @@ public class MainActivity extends Activity {
         long n = num(raw);
         if (n == 0) return;
         if (sb.length() > 0) sb.append("   ·   ");
-        sb.append(name).append(' ').append(String.format(Locale.US, "%.1f", n / (double) div).replace('.', ',')).append("°C");
+        sb.append(name).append(' ').append(fmt1(n / (double) div)).append("°C");
     }
 
     // ------------------------------------------------------------------ giao diện
 
     private void showNoRoot() {
-        status.setText("● Chưa có quyền root");
+        rootState = 2;
+        status.setText(I18n.t("no_root"));
         status.setTextColor(cBad);
         temps.setText("");
         content.removeAllViews();
         LinearLayout card = card();
-        TextView t = text("Mở SukiSU → Siêu người dùng → bật quyền root cho OriginManager, rồi bấm Thử lại.", 15, cT1, false);
+        TextView t = text(I18n.t("no_root_msg"), 15, cT1, false);
         card.addView(t);
-        Button retry = button("Thử lại", true);
+        Button retry = button(I18n.t("retry"), true);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, px(48));
         lp.topMargin = px(14);
         card.addView(retry, lp);
-        retry.setOnClickListener(v -> { status.setText("Đang xin quyền root…"); status.setTextColor(cT2); load(); });
+        retry.setOnClickListener(v -> { rootState = 0; status.setText(I18n.t("root_wait")); status.setTextColor(cT2); load(); });
         content.addView(card);
         about.addTo(content);
     }
 
     private void buildUi() {
-        status.setText("● Root: đã cấp");
+        rootState = 1;
+        status.setText(I18n.t("root_ok"));
         status.setTextColor(cOk);
         content.removeAllViews();
         int n = clusters.size();
         for (int i = 0; i < n; i++) {
             Cluster c = clusters.get(i);
             LinearLayout card = card();
-            c.cur = header(card, clusterName(i, n, c) , "CPU " + cpuRange(c.cpus));
+            c.cur = header(card, clusterName(i, n, c), I18n.t("cpus", "x", cpuRange(c.cpus)));
             String[] labels = new String[c.freqs.length];
-            for (int j = 0; j < labels.length; j++) labels[j] = mhz(c.freqs[j]) + " MHz";
-            c.sMax = row(card, "Tối đa", labels, idx(c.freqs, c.selMax));
-            c.sMin = row(card, "Tối thiểu", labels, idx(c.freqs, c.selMin));
-            if (c.govs.length > 0) c.sGov = row(card, "Governor", c.govs, pos(c.govs, c.gov));
+            for (int j = 0; j < labels.length; j++) labels[j] = mhz(c.freqs[j]) + " " + I18n.mhz();
+            c.sMax = row(card, I18n.t("max"), labels, idx(c.freqs, c.selMax));
+            c.sMin = row(card, I18n.t("min"), labels, idx(c.freqs, c.selMin));
+            if (c.govs.length > 0) c.sGov = row(card, I18n.t("governor"), c.govs, pos(c.govs, c.gov));
             content.addView(card);
         }
         if (hasGpu && gpuFreqs.length > 0) {
             LinearLayout card = card();
             gpuCur = header(card, "GPU", gpuModel.isEmpty() ? "Adreno" : gpuModel);
             String[] labels = new String[gpuFreqs.length];
-            for (int j = 0; j < labels.length; j++) labels[j] = gpuFreqs[j] + " MHz";
-            gMax = row(card, "Tối đa", labels, idx(gpuFreqs, selGMax));
-            gMin = row(card, "Tối thiểu", labels, idx(gpuFreqs, selGMin));
+            for (int j = 0; j < labels.length; j++) labels[j] = gpuFreqs[j] + " " + I18n.mhz();
+            gMax = row(card, I18n.t("max"), labels, idx(gpuFreqs, selGMax));
+            gMin = row(card, I18n.t("min"), labels, idx(gpuFreqs, selGMin));
             content.addView(card);
         }
 
@@ -380,8 +392,8 @@ public class MainActivity extends Activity {
 
         LinearLayout btns = new LinearLayout(this);
         btns.setOrientation(LinearLayout.HORIZONTAL);
-        Button bDef = button("Mặc định", false);
-        Button bApply = button("Áp dụng", true);
+        Button bDef = button(I18n.t("b_default"), false);
+        Button bApply = button(I18n.t("b_apply"), true);
         LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(0, px(50), 1);
         LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, px(50), 1);
         l2.leftMargin = px(10);
@@ -401,18 +413,18 @@ public class MainActivity extends Activity {
 
     private String noteText() {
         if (modPresent && modKeep)
-            return "Bấm Áp dụng để lưu vào module Thermal Killer: module giữ đúng mức bạn chọn (cả sau khi root lại).";
+            return I18n.t("note_keep");
         if (modPresent)
-            return "Module Thermal Killer đang ở chế độ Tiết kiệm (không giữ xung): vivo có thể tự đổi lại mức xung. Chuyển sang 🎮 Chơi game trong WebUI của module để giữ mức này.";
-        return "Mức xung sẽ về mặc định sau khi khởi động lại máy.";
+            return I18n.t("note_save");
+        return I18n.t("note_nomod");
     }
 
     private String clusterName(int i, int n, Cluster c) {
         if (n == 1) return "CPU";
         int cores = c.cpus == null ? 0 : c.cpus.trim().split("\\s+").length;
-        if (i == 0) return "Cụm tiết kiệm";
-        if (i == n - 1 && cores == 1) return "Cụm Prime";
-        return "Cụm hiệu năng";
+        if (i == 0) return I18n.t("c_eff");
+        if (i == n - 1 && cores == 1) return I18n.t("c_prime");
+        return I18n.t("c_perf");
     }
 
     private static String cpuRange(String cpus) {
@@ -430,7 +442,7 @@ public class MainActivity extends Activity {
         tx.addView(text(name, 17, cT1, true));
         tx.addView(text(sub, 13, cT2, false));
         h.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView cur = text("– MHz", 20, cAccent, true);
+        TextView cur = text("– " + I18n.mhz(), 20, cAccent, true);
         h.addView(cur);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.bottomMargin = px(6);
@@ -442,8 +454,8 @@ public class MainActivity extends Activity {
         LinearLayout card = card();
         LinearLayout tx = new LinearLayout(this);
         tx.setOrientation(LinearLayout.VERTICAL);
-        tx.addView(text("Bus bộ nhớ", 17, cT1, true));
-        tx.addView(text("RAM & bộ đệm · tốc độ hiện tại / tối đa", 13, cT2, false));
+        tx.addView(text(I18n.t("bus_title"), 17, cT1, true));
+        tx.addView(text(I18n.t("bus_sub"), 13, cT2, false));
         card.addView(tx);
         for (int i = 0; i < BUSES.length; i++) {
             long[] b = bus.get(BUSES[i]);
@@ -451,8 +463,8 @@ public class MainActivity extends Activity {
             LinearLayout r = new LinearLayout(this);
             r.setOrientation(LinearLayout.HORIZONTAL);
             r.setGravity(Gravity.CENTER_VERTICAL);
-            r.addView(text(BUS_NAMES[i], 15, cT1, false), new LinearLayout.LayoutParams(0, -2, 1));
-            TextView cur = text("– MHz", 15, cAccent, true);
+            r.addView(text(I18n.t("bus_" + BUSES[i]), 15, cT1, false), new LinearLayout.LayoutParams(0, -2, 1));
+            TextView cur = text("– " + I18n.mhz(), 15, cAccent, true);
             r.addView(cur);
             r.addView(text("  / " + mhz(b[1]), 14, cT2, false));
             busCur.put(BUSES[i], cur);
@@ -465,10 +477,8 @@ public class MainActivity extends Activity {
         r.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout t2 = new LinearLayout(this);
         t2.setOrientation(LinearLayout.VERTICAL);
-        t2.addView(text("Khoá ở mức cao nhất", 15, cT1, true));
-        t2.addView(text(modPresent
-                ? "Khung hình đều hơn, tốn pin hơn. Tự thả khi tắt màn hình hoặc ở chế độ Tiết kiệm."
-                : "Khung hình đều hơn, tốn pin hơn. Mất khi khởi động lại.", 12, cT2, false));
+        t2.addView(text(I18n.t("bus_lock"), 15, cT1, true));
+        t2.addView(text(I18n.t(modPresent ? "bus_lock_mod" : "bus_lock_nomod"), 12, cT2, false));
         r.addView(t2, new LinearLayout.LayoutParams(0, -2, 1));
         Switch sw = new Switch(this);
         boolean on = modPresent ? busLock : allBoosted();
@@ -506,14 +516,14 @@ public class MainActivity extends Activity {
                 String res = out == null ? null : out.trim();
                 if (res != null && res.startsWith("OK")) {
                     busLock = on;
-                    if ("OK_NODAEMON".equals(res)) toast("Đã lưu, nhưng tiến trình nền module chưa chạy");
-                    else if (on && modPresent && !modKeep) toast("Đã bật — sẽ có hiệu lực khi module ở chế độ 🎮 Chơi game");
-                    else toast(on ? "Đã khoá bus bộ nhớ ở mức cao nhất" : "Đã bỏ khoá bus bộ nhớ");
+                    if ("OK_NODAEMON".equals(res)) toast(I18n.t("nodaemon"));
+                    else if (on && modPresent && !modKeep) toast(I18n.t("bus_on_save"));
+                    else toast(I18n.t(on ? "bus_on" : "bus_off"));
                 } else {
                     sw.setOnCheckedChangeListener(null);
                     sw.setChecked(!on);
                     sw.setOnCheckedChangeListener((v, c) -> setBusLock(c, sw));
-                    toast("Không đổi được: " + (res == null ? "mất quyền root" : res));
+                    toast(I18n.t("change_fail", "e", res == null ? I18n.t("root_lost") : res));
                 }
             });
         });
@@ -598,7 +608,7 @@ public class MainActivity extends Activity {
             long mx = defaults ? c.freqs[c.freqs.length - 1] : c.freqs[c.sMax.getSelectedItemPosition()];
             long mn = defaults ? c.freqs[0] : c.freqs[c.sMin.getSelectedItemPosition()];
             if (mn > mx) {
-                toast("Tối thiểu phải ≤ tối đa (" + clusterName(clusters.indexOf(c), clusters.size(), c) + ")");
+                toast(I18n.t("min_gt_max", "n", clusterName(clusters.indexOf(c), clusters.size(), c)));
                 return;
             }
             String p = CPUFREQ + "/" + c.policy;
@@ -617,7 +627,7 @@ public class MainActivity extends Activity {
         if (gMax != null) {
             long mx = defaults ? gpuFreqs[gpuFreqs.length - 1] : gpuFreqs[gMax.getSelectedItemPosition()];
             long mn = defaults ? gpuFreqs[0] : gpuFreqs[gMin.getSelectedItemPosition()];
-            if (mn > mx) { toast("Tối thiểu phải ≤ tối đa (GPU)"); return; }
+            if (mn > mx) { toast(I18n.t("min_gt_max", "n", "GPU")); return; }
             cmd.append("echo ").append(mx).append(" > ").append(KGSL).append("/max_clock_mhz\n");
             cmd.append("echo ").append(mn).append(" > ").append(KGSL).append("/min_clock_mhz\n");
             cmd.append("echo ").append(mx).append(" > ").append(KGSL).append("/max_clock_mhz\n");
@@ -653,19 +663,46 @@ public class MainActivity extends Activity {
                 if (gx != null) selGMax = gx;
                 if (gn != null) selGMin = gn;
                 buildUi();
-                String what = defaults ? "Đã đặt về mặc định" : "Đã áp dụng";
+                String what = I18n.t(defaults ? "defaulted" : "applied");
                 if (viaModule) {
-                    if ("OK".equals(saveRes)) what += " và lưu vào module";
-                    else if ("OK_NODAEMON".equals(saveRes)) what += " (đã lưu, tiến trình nền module chưa chạy)";
-                    else what += " — module không lưu được: " + (saveRes == null ? "?" : saveRes);
+                    if ("OK".equals(saveRes)) what = I18n.t("saved_mod", "a", what);
+                    else if ("OK_NODAEMON".equals(saveRes)) what = I18n.t("saved_nodaemon", "a", what);
+                    else what = I18n.t("save_fail", "a", what, "e", saveRes == null ? "?" : saveRes);
                 }
                 if (bad.isEmpty()) toast(what);
-                else toast(what + ". Hệ thống giữ lại: " + String.join(", ", bad));
+                else toast(I18n.t("held", "a", what, "e", String.join(", ", bad)));
             });
         });
     }
 
+    // ------------------------------------------------------------------ ngôn ngữ
+
+    private void pickLang() {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("🌐 " + I18n.t("lang_title"))
+                .setSingleChoiceItems(I18n.NAMES, I18n.idx(), (d, which) -> {
+                    d.dismiss();
+                    if (!I18n.LANGS[which].equals(I18n.lang)) applyLang(I18n.LANGS[which]);
+                })
+                .show();
+    }
+
+    /** Đổi ngôn ngữ tại chỗ: dựng lại giao diện, không mở lại app / phiên root. */
+    private void applyLang(String l) {
+        I18n.set(this, l);
+        langBtn.setText("🌐 " + I18n.SHORT[I18n.idx()]);
+        if (rootState == 1 && loaded) buildUi();
+        else if (rootState == 2) showNoRoot();
+        else status.setText(I18n.t("root_wait"));
+        toast(I18n.t("lang_set"));
+    }
+
     // ------------------------------------------------------------------ tiện ích
+
+    static String fmt1(double v) {
+        String s = String.format(Locale.US, "%.1f", v);
+        return I18n.comma() ? s.replace('.', ',') : s;
+    }
 
     void toast(String s) {
         Toast.makeText(this, s, Toast.LENGTH_LONG).show();

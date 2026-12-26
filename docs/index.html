@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OriginManager — Chỉnh xung CPU · GPU · Bus bộ nhớ cho vivo / iQOO</title>
+<meta name="description" content="App chỉnh xung nhịp CPU, GPU và bus bộ nhớ đơn giản nhất cho vivo / iQOO chạy OriginOS (Snapdragon) đã root. ~46 KB, 4 ngôn ngữ, mã nguồn mở.">
+<meta name="theme-color" content="#5B47FF">
+<meta property="og:title" content="OriginManager">
+<meta property="og:description" content="Chỉnh xung CPU · GPU · Bus bộ nhớ cho vivo / iQOO (OriginOS, root).">
+<meta property="og:image" content="https://huyzxr.github.io/OriginManager/banner.png">
+<meta property="og:url" content="https://huyzxr.github.io/OriginManager/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --b1:#2D6BFF; --b2:#6A45FF; --b3:#B43CF0; --amber:#FFC145;
+  --bg:#F5F5FA; --card:#FFFFFF; --t1:#0B0B12; --t2:#5C5C6B; --line:rgba(20,20,40,.08);
+  --soft:rgba(106,69,255,.08); --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px -16px rgba(40,30,120,.25);
+  --r:22px; --grad:linear-gradient(135deg,var(--b1),var(--b2) 55%,var(--b3));
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#07070C; --card:#13131C; --t1:#F3F3F8; --t2:#9A9AAE; --line:rgba(255,255,255,.08);
+         --soft:rgba(140,110,255,.12); --shadow:none; }
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* ---- thanh điều hướng */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.2px}
+.brand img{width:32px;height:32px;border-radius:9px}
+.links{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:var(--t2)}
+.links a:hover{color:var(--t1)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:8px 13px;font-family:inherit;font-weight:600;font-size:13.5px;line-height:1.2;color:var(--t1);cursor:pointer;white-space:nowrap}
+@media (max-width:820px){.links{display:none}.nav-end{margin-left:auto}}
+@media (max-width:420px){.gh-txt{display:none}.brand{font-size:16px}}
+
+/* ---- hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--grad)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 15% 0%,rgba(255,255,255,.28),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.2px);
+  background-size:26px 26px;mask-image:linear-gradient(90deg,transparent 35%,#000);-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);opacity:.6}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
+.chip i{width:8px;height:8px;border-radius:50%;background:#5CFF9D;box-shadow:0 0 0 4px rgba(92,255,157,.25)}
+h1{font-size:clamp(40px,6.2vw,68px);line-height:1.04;letter-spacing:-2px;margin:18px 0 14px;font-weight:850}
+.lead{font-size:clamp(17px,2vw,20px);opacity:.92;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:16px;padding:15px 22px;font-weight:700;font-size:16px;
+  transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:#fff;color:#3B2BD6;box-shadow:0 14px 30px -12px rgba(20,10,80,.55)}
+.btn.primary small{font-weight:600;color:#7A72C9;font-size:13px}
+.btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;font-size:14px;opacity:.9}
+.meta b{display:block;font-size:22px;letter-spacing:-.5px}
+
+/* ---- điện thoại mô phỏng */
+.phone{justify-self:center;width:300px;height:610px;border-radius:46px;background:#0C0C12;padding:12px;
+  box-shadow:0 40px 80px -30px rgba(10,5,60,.75),inset 0 0 0 2px rgba(255,255,255,.12);transform:rotate(3deg)}
+.screen{height:100%;border-radius:36px;background:#000;overflow:hidden;position:relative;color:#fff;padding:38px 14px 14px;
+  font-family:Roboto,"Noto Sans",system-ui,sans-serif}
+.screen::before{content:"";position:absolute;top:12px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#0C0C12}
+.s-top{display:flex;align-items:center;justify-content:space-between}
+.s-top b{font-size:21px;font-weight:800}
+.s-lang{font-size:10.5px;font-weight:700;color:#0A84FF;background:#1C1C1E;border-radius:10px;padding:4px 8px}
+.s-ok{color:#30D158;font-size:10.5px;margin-top:2px}
+.s-temp{font-size:10.5px;color:#ddd;margin:2px 0 8px}
+.s-card{background:#1C1C1E;border-radius:14px;padding:10px 11px;margin-bottom:8px}
+.s-h{display:flex;justify-content:space-between;align-items:center}
+.s-h b{font-size:12.5px}.s-h small{display:block;color:#8E8E93;font-size:9.5px}
+.s-h .mhz{color:#0A84FF;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.s-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10.5px}
+.s-row span:last-child{background:#2C2C2E;border-radius:7px;padding:3px 8px;min-width:78px;text-align:right}
+.s-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px}
+.s-btns span{border-radius:11px;padding:8px;text-align:center;font-weight:700;font-size:11.5px;background:#1C1C1E;color:#0A84FF}
+.s-btns span:last-child{background:#0A84FF;color:#fff}
+.s-sw{width:28px;height:16px;border-radius:9px;background:#30D158;position:relative}
+.s-sw::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.phone{transform:none;margin-top:10px}}
+
+/* ---- section chung */
+section{padding:86px 0}
+.kicker{color:var(--b2);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+@media (prefers-color-scheme:dark){.kicker{color:#9D8CFF}}
+h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.2px;line-height:1.12;margin:8px 0 12px}
+.sub{color:var(--t2);max-width:640px;font-size:17px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);transition:transform .2s}
+.f:hover{transform:translateY(-3px)}
+.f .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--soft);margin-bottom:14px}
+.f h3{font-size:17px;letter-spacing:-.2px;margin-bottom:6px}
+.f p{color:var(--t2);font-size:14.5px}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+@media (max-width:760px){.cmp{grid-template-columns:1fr}}
+.cmp .col{border-radius:var(--r);padding:26px;border:1px solid var(--line);background:var(--card)}
+.cmp .col.hi{background:var(--grad);color:#fff;border:0;box-shadow:0 24px 50px -24px rgba(70,40,220,.6)}
+.cmp h3{font-size:19px;margin-bottom:12px}
+.cmp ul{list-style:none;padding:0;display:grid;gap:10px}
+.cmp li{display:flex;gap:10px;font-size:15px}
+.cmp .col:not(.hi) li{color:var(--t2)}
+.code{display:inline-block;margin-top:22px;font:13.5px ui-monospace,"SF Mono",Menlo,monospace;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:10px 14px;color:var(--t2)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;counter-reset:s}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+  background:var(--grad);color:#fff;font-weight:800;margin-bottom:14px}
+.step h3{font-size:17px;margin-bottom:6px}.step p{color:var(--t2);font-size:14.5px}
+
+.faq{max-width:780px;margin-top:30px;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--b2);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--t2);margin-top:10px;font-size:15px}
+
+/* ---- tác giả */
+.author{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:28px;
+  padding:26px;margin-top:34px;box-shadow:var(--shadow);position:relative;overflow:hidden;flex-wrap:wrap}
+.author::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--grad)}
+.av{width:96px;height:96px;border-radius:50%;padding:4px;background:var(--grad);flex:none}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card);border:3px solid var(--card)}
+.author .info{flex:1;min-width:200px}
+.author h3{font-size:22px;letter-spacing:-.4px}
+.author .login{color:var(--t2)}
+.author .bio{margin:6px 0 10px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stats span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}
+.sync{font-size:12.5px;color:var(--t2);margin-top:10px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--t2);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--t1);font-weight:600}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.svg" alt=""> OriginManager</a>
+    <div class="links">
+      <a href="#features" data-i18n="nav_features">Tính năng</a>
+      <a href="#module" data-i18n="nav_module">Module</a>
+      <a href="#install" data-i18n="nav_install">Cài đặt</a>
+      <a href="#faq" data-i18n="nav_faq">Hỏi đáp</a>
+    </div>
+    <div class="nav-end" style="display:flex;gap:8px">
+      <button class="pill" id="lang">🌐 EN</button>
+      <a class="pill" href="https://github.com/huyzxr/OriginManager">★<span class="gh-txt"> GitHub</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="chip"><i></i><span id="ver-chip" data-i18n="chip">Mã nguồn mở · miễn phí</span></span>
+      <h1>OriginManager</h1>
+      <p class="lead" data-i18n="lead">Chỉnh xung CPU, GPU và bus bộ nhớ đơn giản nhất cho vivo / iQOO chạy OriginOS. Một màn hình, không quảng cáo, chỉ ~46 KB.</p>
+      <div class="cta">
+        <a class="btn primary" id="dl" href="https://github.com/huyzxr/OriginManager/releases/latest">⬇️ <span data-i18n="download">Tải APK</span> <small id="dl-meta"></small></a>
+        <a class="btn ghost" href="https://github.com/huyzxr/OriginManager"><span data-i18n="source">Xem mã nguồn</span> ↗</a>
+      </div>
+      <div class="meta">
+        <div><b id="m-ver">–</b><span data-i18n="m_ver">Phiên bản</span></div>
+        <div><b id="m-dl">–</b><span data-i18n="m_dl">Lượt tải</span></div>
+        <div><b id="m-star">–</b><span data-i18n="m_star">Sao GitHub</span></div>
+        <div><b>11+</b>Android</div>
+      </div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="s-top"><b>OriginManager</b><span class="s-lang">🌐 VI</span></div>
+        <div class="s-ok" data-i18n="s_root">● Root: đã cấp</div>
+        <div class="s-temp" id="s-temp">CPU 52,4°C · GPU 42,8°C · Pin 34,6°C</div>
+        <div class="s-card"><div class="s-h"><div><b data-i18n="s_prime">Cụm Prime</b><small>CPU 7</small></div><span class="mhz" data-mhz="3014">3014 MHz</span></div>
+          <div class="s-row"><span data-i18n="s_max">Tối đa</span><span>3014 MHz</span></div>
+          <div class="s-row"><span data-i18n="s_min">Tối thiểu</span><span>480 MHz</span></div></div>
+        <div class="s-card"><div class="s-h"><div><b data-i18n="s_perf">Cụm hiệu năng</b><small>CPU 3–6</small></div><span class="mhz" data-mhz="2803">2803 MHz</span></div>
+          <div class="s-row"><span data-i18n="s_max">Tối đa</span><span>2803 MHz</span></div>
+          <div class="s-row"><span>Governor</span><span>walt</span></div></div>
+        <div class="s-card"><div class="s-h"><div><b>GPU</b><small>Adreno735</small></div><span class="mhz" data-mhz="1100">1100 MHz</span></div>
+          <div class="s-row"><span data-i18n="s_max">Tối đa</span><span>1100 MHz</span></div></div>
+        <div class="s-card"><div class="s-h"><div><b data-i18n="s_bus">Bus bộ nhớ</b><small>DDR · LLCC · L3</small></div><span class="s-sw"></span></div>
+          <div class="s-row"><span>RAM (DDR)</span><span>4224 MHz</span></div></div>
+        <div class="s-btns"><span data-i18n="s_def">Mặc định</span><span data-i18n="s_apply">Áp dụng</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker" data-i18n="k_feat">Tính năng</div>
+    <h2 data-i18n="h_feat">Mọi thứ bạn cần, trên một màn hình</h2>
+    <p class="sub" data-i18n="p_feat">Không menu rườm rà, không quảng cáo. Mở app là thấy xung, chọn mức rồi bấm Áp dụng.</p>
+    <div class="grid">
+      <div class="f"><div class="ic">🧠</div><h3 data-i18n="f1">CPU theo cụm</h3><p data-i18n="f1d">Tối đa · Tối thiểu · Governor cho từng cụm, xung hiện tại cập nhật mỗi giây.</p></div>
+      <div class="f"><div class="ic">🎮</div><h3 data-i18n="f2">GPU Adreno</h3><p data-i18n="f2d">Chọn dải xung GPU theo bảng xung thật của chip.</p></div>
+      <div class="f"><div class="ic">⚡</div><h3 data-i18n="f3">Bus bộ nhớ</h3><p data-i18n="f3d">Khoá DDR · LLCC · L3 ở mức cao nhất để khung hình đều hơn — không ép xung.</p></div>
+      <div class="f"><div class="ic">🌡️</div><h3 data-i18n="f4">Nhiệt độ trực tiếp</h3><p data-i18n="f4d">CPU, GPU, vỏ máy và pin ngay trên đầu màn hình.</p></div>
+      <div class="f"><div class="ic">✅</div><h3 data-i18n="f5">Áp dụng an toàn</h3><p data-i18n="f5d">Đọc lại sau khi ghi, báo mức bị hệ thống chặn. Chỉ thay đổi trong RAM.</p></div>
+      <div class="f"><div class="ic">🔝</div><h3 data-i18n="f6">Đủ mức boost</h3><p data-i18n="f6d">Tự bổ sung mức cao nhất (2803 / 3014 MHz) mà danh sách hệ thống bỏ sót.</p></div>
+      <div class="f"><div class="ic">🌐</div><h3 data-i18n="f7">4 ngôn ngữ</h3><p data-i18n="f7d">Tiếng Việt · English · 中文 · Русский, đổi ngay không cần mở lại.</p></div>
+      <div class="f"><div class="ic">🪶</div><h3 data-i18n="f8">Siêu nhẹ</h3><p data-i18n="f8d">~46 KB, không thư viện ngoài, sáng / tối theo hệ thống.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="module" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker" data-i18n="k_mod">Đi cùng module</div>
+    <h2 data-i18n="h_mod">Mạnh nhất khi có Thermal Killer</h2>
+    <p class="sub" data-i18n="p_mod">Module vivo/iQOO Thermal Killer tắt các cơ chế bóp xung của vivo và giữ đúng mức bạn chọn trong OriginManager.</p>
+    <div class="cmp">
+      <div class="col"><h3 data-i18n="c_no">Không có module</h3><ul>
+        <li>○ <span data-i18n="c_no1">vivo (PEM, FAS, thermal…) có thể kéo xung lại</span></li>
+        <li>○ <span data-i18n="c_no2">Mất sau khi khởi động lại</span></li>
+        <li>○ <span data-i18n="c_no3">Khoá bus chỉ giữ tới khi khởi động lại</span></li></ul></div>
+      <div class="col hi"><h3 data-i18n="c_yes">Có module Thermal Killer</h3><ul>
+        <li>✓ <span data-i18n="c_yes1">Giữ đúng mức bạn chọn, không bị kéo lại</span></li>
+        <li>✓ <span data-i18n="c_yes2">Tự áp lại sau khi root lại</span></li>
+        <li>✓ <span data-i18n="c_yes3">Khoá bus tự thả khi tắt màn hình và ở chế độ Tiết kiệm</span></li></ul></div>
+    </div>
+    <a class="code" href="https://github.com/huyzxr/vivo-iqoo-thermal-killer">🧩 github.com/huyzxr/vivo-iqoo-thermal-killer ↗</a>
+  </div>
+</section>
+
+<section id="install" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker" data-i18n="k_inst">Cài đặt</div>
+    <h2 data-i18n="h_inst">Ba bước là xong</h2>
+    <div class="steps">
+      <div class="step"><h3 data-i18n="s1">Tải APK</h3><p data-i18n="s1d">Tải bản mới nhất ở GitHub Releases và cài như app thường.</p></div>
+      <div class="step"><h3 data-i18n="s2">Cấp quyền root</h3><p data-i18n="s2d">SukiSU / KernelSU / Magisk → Siêu người dùng → bật OriginManager.</p></div>
+      <div class="step"><h3 data-i18n="s3">Chỉnh &amp; áp dụng</h3><p data-i18n="s3d">Chọn mức xung cho từng cụm, bấm Áp dụng. Có module thì mức được giữ luôn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker" data-i18n="k_faq">Hỏi đáp</div>
+    <h2 data-i18n="h_faq">Câu hỏi thường gặp</h2>
+    <div class="faq">
+      <details><summary data-i18n="q1">App có ép xung vượt mức chip không?</summary><p data-i18n="a1">Không. Mức cao nhất do firmware Qualcomm cấp là mức thiết kế của chip; app chỉ cho chọn trong dải đó và không cho hệ thống tự hạ xuống.</p></details>
+      <details><summary data-i18n="q2">Có an toàn không? Khởi động lại thì sao?</summary><p data-i18n="a2">Mọi thay đổi chỉ nằm trong RAM, không ghi vào phân vùng hệ thống. Khởi động lại là về mặc định, trừ khi dùng module để giữ.</p></details>
+      <details><summary data-i18n="q3">Khoá Tối thiểu = Tối đa có tốn pin không?</summary><p data-i18n="a3">Có — CPU/GPU chạy hết công suất kể cả khi để không. Dùng hằng ngày nên để Tối thiểu thấp, hoặc chuyển nhanh 🎮 / 🔋 trong module.</p></details>
+      <details><summary data-i18n="q4">App có thu thập dữ liệu không?</summary><p data-i18n="a4">Không. App chỉ gọi GitHub API công khai để lấy avatar, thông tin tác giả và bản phát hành mới.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="author" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker" data-i18n="k_auth">Tác giả</div>
+    <h2 data-i18n="h_auth">Làm bởi một người dùng iQOO</h2>
+    <a class="author" href="https://github.com/huyzxr">
+      <div class="av"><img id="a-img" src="https://github.com/huyzxr.png?size=200" alt="huyzxr"></div>
+      <div class="info">
+        <h3 id="a-name">huyzxr</h3>
+        <div class="login">@huyzxr</div>
+        <div class="bio" id="a-bio"></div>
+        <div class="stats"><span id="a-repos">📁 –</span><span id="a-fol">👥 –</span><span id="a-star">⭐ –</span></div>
+        <div class="sync" id="a-sync"></div>
+      </div>
+      <span class="pill" data-i18n="follow">Theo dõi trên GitHub ↗</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <a href="https://github.com/huyzxr">@huyzxr</a> · <span data-i18n="license">Giấy phép MIT</span></span>
+    <span><a href="https://github.com/huyzxr/OriginManager">OriginManager</a> · <a href="https://github.com/huyzxr/vivo-iqoo-thermal-killer">Thermal Killer</a></span>
+  </div>
+</footer>
+
+<script>
+var OWNER = 'huyzxr', REPO = 'OriginManager';
+var I18N = {
+  vi: {},   // văn bản gốc trong HTML
+  en: {
+    nav_features:'Features', nav_module:'Module', nav_install:'Install', nav_faq:'FAQ',
+    chip:'Open source · free', lead:'The simplest CPU, GPU and memory-bus clock tuner for vivo / iQOO phones on OriginOS. One screen, no ads, only ~46 KB.',
+    download:'Download APK', source:'View source', m_ver:'Version', m_dl:'Downloads', m_star:'GitHub stars',
+    s_root:'● Root: granted', s_prime:'Prime cluster', s_perf:'Big cluster', s_max:'Maximum', s_min:'Minimum', s_bus:'Memory bus', s_def:'Default', s_apply:'Apply',
+    k_feat:'Features', h_feat:'Everything you need, on one screen', p_feat:'No cluttered menus, no ads. Open the app, see your clocks, pick a level and tap Apply.',
+    f1:'Per-cluster CPU', f1d:'Maximum · Minimum · Governor for each cluster, live clock every second.',
+    f2:'Adreno GPU', f2d:'Pick the GPU range from the chip\'s real frequency table.',
+    f3:'Memory bus', f3d:'Lock DDR · LLCC · L3 at maximum for smoother frame pacing — no overclocking.',
+    f4:'Live temperatures', f4d:'CPU, GPU, skin and battery right at the top.',
+    f5:'Safe apply', f5d:'Reads back after writing and reports levels held by the system. RAM-only changes.',
+    f6:'All boost steps', f6d:'Adds the top step (2803 / 3014 MHz) the system list leaves out.',
+    f7:'4 languages', f7d:'Tiếng Việt · English · 中文 · Русский, switch instantly.',
+    f8:'Ultra light', f8d:'~46 KB, no third-party libraries, light / dark with the system.',
+    k_mod:'Better together', h_mod:'Strongest with Thermal Killer', p_mod:'The vivo/iQOO Thermal Killer module disables vivo\'s throttling and keeps exactly the clocks you choose in OriginManager.',
+    c_no:'Without the module', c_no1:'vivo (PEM, FAS, thermal…) may pull clocks back', c_no2:'Lost after a reboot', c_no3:'Bus lock lasts until reboot',
+    c_yes:'With Thermal Killer', c_yes1:'Keeps exactly your clocks', c_yes2:'Re-applied after re-rooting', c_yes3:'Bus lock released while the screen is off and in Power saving',
+    k_inst:'Install', h_inst:'Three steps and done',
+    s1:'Download the APK', s1d:'Get the latest build from GitHub Releases and install it like any app.',
+    s2:'Grant root', s2d:'SukiSU / KernelSU / Magisk → Superuser → enable OriginManager.',
+    s3:'Tune & apply', s3d:'Pick clocks per cluster and tap Apply. With the module they stay put.',
+    k_faq:'FAQ', h_faq:'Frequently asked questions',
+    q1:'Does it overclock beyond the chip?', a1:'No. The top step from Qualcomm firmware is the chip\'s design limit; the app lets you pick within that range and stops the system from lowering it.',
+    q2:'Is it safe? What about reboots?', a2:'All changes live in RAM — nothing is written to system partitions. A reboot restores defaults unless the module keeps them.',
+    q3:'Does Minimum = Maximum drain the battery?', a3:'Yes — CPU/GPU run flat out even when idle. Keep the minimum low for daily use, or use the module\'s 🎮 / 🔋 quick switch.',
+    q4:'Does the app collect data?', a4:'No. It only calls the public GitHub API for the avatar, author info and latest release.',
+    k_auth:'Author', h_auth:'Made by an iQOO user', follow:'Follow on GitHub ↗', license:'MIT License'
+  }
+};
+var EN_TITLE = 'OriginManager — CPU · GPU · memory bus clock tuner for vivo / iQOO';
+var LANG = localStorage.getItem('om_lang') || ((navigator.language || '').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en');
+var ORIG = {}, ORIG_TITLE = document.title, DATA = {};
+
+function t(k){ return (I18N[LANG] && I18N[LANG][k]) || ORIG[k] || ''; }
+function applyLang(l){
+  LANG = l; localStorage.setItem('om_lang', l);
+  document.documentElement.lang = l;
+  document.title = l === 'en' ? EN_TITLE : ORIG_TITLE;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if (!(k in ORIG)) ORIG[k] = el.textContent;
+    el.textContent = t(k);
+  });
+  document.getElementById('lang').textContent = '🌐 ' + (l === 'vi' ? 'EN' : 'VI');
+  render();
+}
+document.getElementById('lang').onclick = function(){ applyLang(LANG === 'vi' ? 'en' : 'vi'); };
+
+function fmt(n){ return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', LANG === 'vi' ? ',' : '.') + 'k' : String(n); }
+function kb(b){ return Math.round(b / 1024) + ' KB'; }
+
+function render(){
+  var r = DATA.release, u = DATA.user, repo = DATA.repo;
+  if (r && r.tag_name) {
+    document.getElementById('m-ver').textContent = r.tag_name;
+    var apk = (r.assets || []).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
+    if (apk) {
+      document.getElementById('dl').href = apk.browser_download_url;
+      document.getElementById('dl-meta').textContent = r.tag_name + ' · ' + kb(apk.size);
+    }
+    var total = 0;
+    (DATA.releases || []).forEach(function(rel){ (rel.assets || []).forEach(function(a){ total += a.download_count; }); });
+    document.getElementById('m-dl').textContent = fmt(total);
+  }
+  if (repo) {
+    document.getElementById('m-star').textContent = fmt(repo.stargazers_count);
+    document.getElementById('a-star').textContent = '⭐ ' + repo.stargazers_count + ' ' + (LANG === 'vi' ? 'sao' : 'stars');
+  }
+  if (u) {
+    document.getElementById('a-name').textContent = u.name || u.login;
+    document.getElementById('a-bio').textContent = u.bio || '';
+    document.getElementById('a-repos').textContent = '📁 ' + u.public_repos + ' repo' + (LANG === 'en' && u.public_repos !== 1 ? 's' : '');
+    document.getElementById('a-fol').textContent = '👥 ' + u.followers + ' ' + (LANG === 'vi' ? 'người theo dõi' : 'followers');
+  }
+  if (DATA.at) {
+    var d = new Date(DATA.at), hh = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    document.getElementById('a-sync').textContent = '● ' + (LANG === 'vi' ? 'Avatar tự đồng bộ từ GitHub · ' : 'Avatar synced live from GitHub · ') + hh;
+  }
+}
+
+function gh(path){
+  return fetch('https://api.github.com/' + path, { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+}
+function load(){
+  Promise.all([gh('users/' + OWNER), gh('repos/' + OWNER + '/' + REPO), gh('repos/' + OWNER + '/' + REPO + '/releases?per_page=30')])
+    .then(function(res){
+      if (res[0]) {
+        DATA.user = res[0]; DATA.at = Date.now();
+        // avatar luôn mới (chống cache): thêm tham số thời gian
+        document.getElementById('a-img').src = res[0].avatar_url + '&s=200&t=' + Math.floor(Date.now() / 300000);
+      }
+      if (res[1]) DATA.repo = res[1];
+      if (res[2] && res[2].length) { DATA.releases = res[2]; DATA.release = res[2][0]; }
+      render();
+    });
+}
+
+// số MHz "sống" trên điện thoại mô phỏng
+setInterval(function(){
+  document.querySelectorAll('.mhz').forEach(function(el){
+    var base = +el.getAttribute('data-mhz'), v = Math.random() < .75 ? base : Math.round(base * (0.86 + Math.random() * 0.12));
+    el.textContent = v + ' MHz';
+  });
+}, 1400);
+
+applyLang(LANG);
+load();
+setInterval(load, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });
+</script>
+</body>
+</html>
