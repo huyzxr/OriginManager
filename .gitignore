@@ -1,0 +1,7 @@
+# Không bao giờ đưa khóa ký lên
+keystore/
+*.jks
+*.keystore
+# Sản phẩm build (APK phát hành qua GitHub Releases)
+build/
+dist/
