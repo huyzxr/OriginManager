@@ -64,28 +64,19 @@ h1{font-size:clamp(40px,6.2vw,68px);line-height:1.04;letter-spacing:-2px;margin:
 .meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;font-size:14px;opacity:.9}
 .meta b{display:block;font-size:22px;letter-spacing:-.5px}
 
-/* ---- điện thoại mô phỏng */
-.phone{justify-self:center;width:300px;height:610px;border-radius:46px;background:#0C0C12;padding:12px;
+/* ---- khung điện thoại (ảnh chụp thật) */
+.phone{justify-self:center;width:300px;border-radius:46px;background:#0C0C12;padding:12px;
   box-shadow:0 40px 80px -30px rgba(10,5,60,.75),inset 0 0 0 2px rgba(255,255,255,.12);transform:rotate(3deg)}
-.screen{height:100%;border-radius:36px;background:#000;overflow:hidden;position:relative;color:#fff;padding:38px 14px 14px;
-  font-family:Roboto,"Noto Sans",system-ui,sans-serif}
-.screen::before{content:"";position:absolute;top:12px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#0C0C12}
-.s-top{display:flex;align-items:center;justify-content:space-between}
-.s-top b{font-size:21px;font-weight:800}
-.s-lang{font-size:10.5px;font-weight:700;color:#0A84FF;background:#1C1C1E;border-radius:10px;padding:4px 8px}
-.s-ok{color:#30D158;font-size:10.5px;margin-top:2px}
-.s-temp{font-size:10.5px;color:#ddd;margin:2px 0 8px}
-.s-card{background:#1C1C1E;border-radius:14px;padding:10px 11px;margin-bottom:8px}
-.s-h{display:flex;justify-content:space-between;align-items:center}
-.s-h b{font-size:12.5px}.s-h small{display:block;color:#8E8E93;font-size:9.5px}
-.s-h .mhz{color:#0A84FF;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
-.s-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10.5px}
-.s-row span:last-child{background:#2C2C2E;border-radius:7px;padding:3px 8px;min-width:78px;text-align:right}
-.s-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px}
-.s-btns span{border-radius:11px;padding:8px;text-align:center;font-weight:700;font-size:11.5px;background:#1C1C1E;color:#0A84FF}
-.s-btns span:last-child{background:#0A84FF;color:#fff}
-.s-sw{width:28px;height:16px;border-radius:9px;background:#30D158;position:relative}
-.s-sw::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.phone img{display:block;width:100%;height:auto;aspect-ratio:922/2048;border-radius:36px;background:#000}
+
+/* ---- ảnh chụp */
+.shots{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:44px}
+.shots figure{margin:0;text-align:center}
+.shots .phone{transform:none;width:280px;box-shadow:0 30px 60px -28px rgba(40,20,120,.55),inset 0 0 0 2px rgba(255,255,255,.12);transition:transform .25s}
+.shots .phone:hover{transform:translateY(-6px)}
+.shots figcaption{margin-top:16px}
+.shots figcaption b{display:block;font-size:17px}
+.shots figcaption small{display:block;color:var(--t2);font-weight:500;font-size:14px;margin-top:2px}
 
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.phone{transform:none;margin-top:10px}}
 
@@ -156,6 +147,7 @@ footer a{color:var(--t1);font-weight:600}
     <a class="brand" href="#"><img src="icon.svg" alt=""> OriginManager</a>
     <div class="links">
       <a href="#features" data-i18n="nav_features">Tính năng</a>
+      <a href="#shots" data-i18n="nav_shots">Ảnh chụp</a>
       <a href="#module" data-i18n="nav_module">Module</a>
       <a href="#install" data-i18n="nav_install">Cài đặt</a>
       <a href="#faq" data-i18n="nav_faq">Hỏi đáp</a>
@@ -185,24 +177,7 @@ footer a{color:var(--t1);font-weight:600}
       </div>
     </div>
 
-    <div class="phone" aria-hidden="true">
-      <div class="screen">
-        <div class="s-top"><b>OriginManager</b><span class="s-lang">🌐 VI</span></div>
-        <div class="s-ok" data-i18n="s_root">● Root: đã cấp</div>
-        <div class="s-temp" id="s-temp">CPU 52,4°C · GPU 42,8°C · Pin 34,6°C</div>
-        <div class="s-card"><div class="s-h"><div><b data-i18n="s_prime">Cụm Prime</b><small>CPU 7</small></div><span class="mhz" data-mhz="3014">3014 MHz</span></div>
-          <div class="s-row"><span data-i18n="s_max">Tối đa</span><span>3014 MHz</span></div>
-          <div class="s-row"><span data-i18n="s_min">Tối thiểu</span><span>480 MHz</span></div></div>
-        <div class="s-card"><div class="s-h"><div><b data-i18n="s_perf">Cụm hiệu năng</b><small>CPU 3–6</small></div><span class="mhz" data-mhz="2803">2803 MHz</span></div>
-          <div class="s-row"><span data-i18n="s_max">Tối đa</span><span>2803 MHz</span></div>
-          <div class="s-row"><span>Governor</span><span>walt</span></div></div>
-        <div class="s-card"><div class="s-h"><div><b>GPU</b><small>Adreno735</small></div><span class="mhz" data-mhz="1100">1100 MHz</span></div>
-          <div class="s-row"><span data-i18n="s_max">Tối đa</span><span>1100 MHz</span></div></div>
-        <div class="s-card"><div class="s-h"><div><b data-i18n="s_bus">Bus bộ nhớ</b><small>DDR · LLCC · L3</small></div><span class="s-sw"></span></div>
-          <div class="s-row"><span>RAM (DDR)</span><span>4224 MHz</span></div></div>
-        <div class="s-btns"><span data-i18n="s_def">Mặc định</span><span data-i18n="s_apply">Áp dụng</span></div>
-      </div>
-    </div>
+    <div class="phone"><img src="img/cpu.jpg" alt="OriginManager" width="276" height="613" fetchpriority="high"></div>
   </div>
 </header>
 
@@ -220,6 +195,20 @@ footer a{color:var(--t1);font-weight:600}
       <div class="f"><div class="ic">🔝</div><h3 data-i18n="f6">Đủ mức boost</h3><p data-i18n="f6d">Tự bổ sung mức cao nhất (2803 / 3014 MHz) mà danh sách hệ thống bỏ sót.</p></div>
       <div class="f"><div class="ic">🌐</div><h3 data-i18n="f7">4 ngôn ngữ</h3><p data-i18n="f7d">Tiếng Việt · English · 中文 · Русский, đổi ngay không cần mở lại.</p></div>
       <div class="f"><div class="ic">🪶</div><h3 data-i18n="f8">Siêu nhẹ</h3><p data-i18n="f8d">~46 KB, không thư viện ngoài, sáng / tối theo hệ thống.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shots" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker" data-i18n="k_shot">Ảnh chụp</div>
+    <h2 data-i18n="h_shot">Giao diện thật trên iQOO Z9 Turbo</h2>
+    <p class="sub" data-i18n="p_shot">Chụp trực tiếp từ máy: Snapdragon 8s Gen 3 · OriginOS · Android 16.</p>
+    <div class="shots">
+      <figure><div class="phone"><img src="img/cpu.jpg" alt="CPU" width="256" height="569" loading="lazy"></div>
+        <figcaption><b data-i18n="sh1">CPU theo cụm</b><small data-i18n="sh1d">Xung trực tiếp · nhiệt độ · governor</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/gpu-bus.jpg" alt="GPU" width="256" height="569" loading="lazy"></div>
+        <figcaption><b data-i18n="sh2">GPU &amp; bus bộ nhớ</b><small data-i18n="sh2d">Khoá DDR · LLCC · L3 ở mức cao nhất</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -298,10 +287,11 @@ var OWNER = 'huyzxr', REPO = 'OriginManager';
 var I18N = {
   vi: {},   // văn bản gốc trong HTML
   en: {
-    nav_features:'Features', nav_module:'Module', nav_install:'Install', nav_faq:'FAQ',
+    nav_features:'Features', nav_shots:'Screenshots', nav_module:'Module', nav_install:'Install', nav_faq:'FAQ',
     chip:'Open source · free', lead:'The simplest CPU, GPU and memory-bus clock tuner for vivo / iQOO phones on OriginOS. One screen, no ads, only ~46 KB.',
     download:'Download APK', source:'View source', m_ver:'Version', m_dl:'Downloads', m_star:'GitHub stars',
-    s_root:'● Root: granted', s_prime:'Prime cluster', s_perf:'Big cluster', s_max:'Maximum', s_min:'Minimum', s_bus:'Memory bus', s_def:'Default', s_apply:'Apply',
+    k_shot:'Screenshots', h_shot:'The real thing on an iQOO Z9 Turbo', p_shot:'Captured on the device: Snapdragon 8s Gen 3 · OriginOS · Android 16.',
+    sh1:'Per-cluster CPU', sh1d:'Live clocks · temperatures · governor', sh2:'GPU & memory bus', sh2d:'Lock DDR · LLCC · L3 at maximum',
     k_feat:'Features', h_feat:'Everything you need, on one screen', p_feat:'No cluttered menus, no ads. Open the app, see your clocks, pick a level and tap Apply.',
     f1:'Per-cluster CPU', f1d:'Maximum · Minimum · Governor for each cluster, live clock every second.',
     f2:'Adreno GPU', f2d:'Pick the GPU range from the chip\'s real frequency table.',
@@ -394,14 +384,6 @@ function load(){
       render();
     });
 }
-
-// số MHz "sống" trên điện thoại mô phỏng
-setInterval(function(){
-  document.querySelectorAll('.mhz').forEach(function(el){
-    var base = +el.getAttribute('data-mhz'), v = Math.random() < .75 ? base : Math.round(base * (0.86 + Math.random() * 0.12));
-    el.textContent = v + ' MHz';
-  });
-}, 1400);
 
 applyLang(LANG);
 load();

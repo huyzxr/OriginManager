@@ -36,6 +36,17 @@
 | 👤 **Author & source** | Live GitHub avatar, update notification. |
 | 🌓 **Light / dark** | Follows the system theme. |
 
+## 📸 Screenshots
+
+<p align="center"><img src="art/showcase.png" alt="OriginManager UI" width="860"></p>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="art/screenshots/cpu.jpg" width="270" alt="CPU"><br><sub><b>Per-cluster CPU · live temperatures</b></sub></td>
+    <td align="center"><img src="art/screenshots/gpu-bus.jpg" width="270" alt="GPU and memory bus"><br><sub><b>GPU · memory bus · Apply</b></sub></td>
+  </tr>
+</table>
+
 ## 🧩 Works best with the Thermal Killer module
 
 Pair OriginManager with **[vivo/iQOO Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)** (v2.9.14+):

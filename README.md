@@ -36,6 +36,17 @@
 | 👤 **Tác giả & nguồn** | Avatar GitHub tự đồng bộ, báo khi có bản mới. |
 | 🌓 **Sáng / tối** | Theo giao diện hệ thống. |
 
+## 📸 Ảnh chụp
+
+<p align="center"><img src="art/showcase.png" alt="Giao diện OriginManager" width="860"></p>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="art/screenshots/cpu.jpg" width="270" alt="CPU"><br><sub><b>CPU theo cụm · nhiệt độ trực tiếp</b></sub></td>
+    <td align="center"><img src="art/screenshots/gpu-bus.jpg" width="270" alt="GPU và bus bộ nhớ"><br><sub><b>GPU · bus bộ nhớ · Áp dụng</b></sub></td>
+  </tr>
+</table>
+
 ## 🧩 Dùng cùng module Thermal Killer
 
 OriginManager phát huy tối đa khi cài cùng module **[vivo/iQOO Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)** (v2.9.14+):
