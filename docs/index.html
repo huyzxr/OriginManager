@@ -15,129 +15,283 @@
 <style>
 :root{
   --b1:#2D6BFF; --b2:#6A45FF; --b3:#B43CF0; --amber:#FFC145;
-  --bg:#F5F5FA; --card:#FFFFFF; --t1:#0B0B12; --t2:#5C5C6B; --line:rgba(20,20,40,.08);
-  --soft:rgba(106,69,255,.08); --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px -16px rgba(40,30,120,.25);
+  --bg:#F5F6FB; --card:#FFFFFF; --card2:#F0F1F8; --t1:#0B0B14; --t2:#5B5C6E;
+  --line:rgba(20,20,50,.09); --line-strong:rgba(106,69,255,.28);
+  --soft:rgba(106,69,255,.09); --soft-hover:rgba(106,69,255,.15);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 14px 40px -18px rgba(40,30,120,.22);
+  --shadow-lg:0 22px 54px -22px rgba(45,35,140,.32);
   --r:22px; --grad:linear-gradient(135deg,var(--b1),var(--b2) 55%,var(--b3));
+  --kicker:#6A45FF;
 }
 @media (prefers-color-scheme:dark){
-  :root{ --bg:#07070C; --card:#13131C; --t1:#F3F3F8; --t2:#9A9AAE; --line:rgba(255,255,255,.08);
-         --soft:rgba(140,110,255,.12); --shadow:none; }
+  :root:not([data-theme="light"]){
+    --bg:#07070D; --card:#12121C; --card2:#1A1A28; --t1:#F3F4FA; --t2:#9B9CB3;
+    --line:rgba(255,255,255,.09); --line-strong:rgba(157,140,255,.35);
+    --soft:rgba(140,110,255,.14); --soft-hover:rgba(140,110,255,.22);
+    --shadow:0 1px 0 rgba(255,255,255,.03); --shadow-lg:0 24px 60px -24px rgba(0,0,0,.75);
+    --kicker:#A594FF;
+  }
 }
+:root[data-theme="dark"]{
+  --bg:#07070D; --card:#12121C; --card2:#1A1A28; --t1:#F3F4FA; --t2:#9B9CB3;
+  --line:rgba(255,255,255,.09); --line-strong:rgba(157,140,255,.35);
+  --soft:rgba(140,110,255,.14); --soft-hover:rgba(140,110,255,.22);
+  --shadow:0 1px 0 rgba(255,255,255,.03); --shadow-lg:0 24px 60px -24px rgba(0,0,0,.75);
+  --kicker:#A594FF;
+}
+
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
-  background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased}
+body{
+  font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans","Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased;
+  transition:background-color .2s ease,color .2s ease;
+}
 a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
 /* ---- thanh điều hướng */
-nav{position:sticky;top:0;z-index:20;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
-  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.2px}
-.brand img{width:32px;height:32px;border-radius:9px}
-.links{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:var(--t2)}
+nav{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  background:color-mix(in srgb,var(--bg) 80%,transparent);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.25px;flex-shrink:0}
+.brand img{width:32px;height:32px;border-radius:9px;box-shadow:0 4px 12px -4px rgba(106,69,255,.55)}
+.links{display:flex;gap:22px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--t2)}
+.links a{padding:6px 0;position:relative;transition:color .15s}
 .links a:hover{color:var(--t1)}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;
-  padding:8px 13px;font-family:inherit;font-weight:600;font-size:13.5px;line-height:1.2;color:var(--t1);cursor:pointer;white-space:nowrap}
-@media (max-width:820px){.links{display:none}.nav-end{margin-left:auto}}
-@media (max-width:420px){.gh-txt{display:none}.brand{font-size:16px}}
+.nav-end{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:8px 13px;font-weight:600;font-size:13.5px;line-height:1.2;color:var(--t1);
+  cursor:pointer;white-space:nowrap;transition:border-color .15s,background-color .15s,transform .15s;
+}
+.pill:hover{border-color:var(--line-strong);background:var(--card2)}
+.pill:active{transform:scale(.98)}
+.pill.icon-only{width:36px;height:36px;padding:0}
+.pill svg{width:16px;height:16px;flex:none}
+.chev{width:13px;height:13px;opacity:.65;transition:transform .18s ease}
+.lang-wrap.open .chev{transform:rotate(180deg)}
+
+/* ---- menu chọn ngôn ngữ */
+.lang-wrap{position:relative}
+.lang-menu{
+  position:absolute;top:calc(100% + 8px);right:0;min-width:190px;padding:6px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);
+  transform-origin:top right;transition:opacity .16s ease,transform .16s ease,visibility .16s;
+  z-index:50;
+}
+.lang-wrap.open .lang-menu{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.lang-opt{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 12px;border:0;border-radius:11px;background:transparent;
+  font-size:14px;font-weight:600;text-align:left;cursor:pointer;color:var(--t1);
+  transition:background-color .14s,color .14s;
+}
+.lang-opt:hover{background:var(--soft)}
+.lang-opt .code-tag{font-size:11.5px;font-weight:700;color:var(--t2);letter-spacing:.4px}
+.lang-opt.active{background:var(--soft);color:var(--kicker)}
+.lang-opt.active .code-tag{color:var(--kicker)}
+.lang-opt .chk{opacity:0;font-weight:800}
+.lang-opt.active .chk{opacity:1}
+
+@media (max-width:860px){.links{display:none}.nav-end{margin-left:auto}}
+@media (max-width:440px){.gh-txt{display:none}.brand{font-size:16px}.pill{padding:7px 11px}}
 
 /* ---- hero */
 .hero{position:relative;overflow:hidden;color:#fff;background:var(--grad)}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 15% 0%,rgba(255,255,255,.28),transparent 60%)}
-.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.2px);
-  background-size:26px 26px;mask-image:linear-gradient(90deg,transparent 35%,#000);-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);opacity:.6}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
-.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
-  border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
-.chip i{width:8px;height:8px;border-radius:50%;background:#5CFF9D;box-shadow:0 0 0 4px rgba(92,255,157,.25)}
-h1{font-size:clamp(40px,6.2vw,68px);line-height:1.04;letter-spacing:-2px;margin:18px 0 14px;font-weight:850}
-.lead{font-size:clamp(17px,2vw,20px);opacity:.92;max-width:560px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:16px;padding:15px 22px;font-weight:700;font-size:16px;
-  transition:transform .15s,box-shadow .15s}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(860px 520px at 14% 0%,rgba(255,255,255,.28),transparent 60%),
+    radial-gradient(640px 460px at 88% 92%,rgba(255,193,69,.22),transparent 62%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.2px);
+  background-size:26px 26px;
+  mask-image:linear-gradient(90deg,transparent 30%,#000);
+  -webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);
+  opacity:.55;
+}
+.hero .wrap{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.12fr .88fr;gap:42px;align-items:center;
+  padding-top:68px;padding-bottom:82px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;
+}
+.chip i{width:8px;height:8px;border-radius:50%;background:#5CFF9D;box-shadow:0 0 0 4px rgba(92,255,157,.26)}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-2px;margin:18px 0 14px;font-weight:850}
+.lead{font-size:clamp(16.5px,2vw,19.5px);opacity:.93;max-width:560px;line-height:1.58}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;border-radius:16px;
+  padding:14px 22px;font-weight:700;font-size:15.5px;
+  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;
+}
 .btn:hover{transform:translateY(-2px)}
-.btn.primary{background:#fff;color:#3B2BD6;box-shadow:0 14px 30px -12px rgba(20,10,80,.55)}
-.btn.primary small{font-weight:600;color:#7A72C9;font-size:13px}
-.btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff}
-.meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;font-size:14px;opacity:.9}
-.meta b{display:block;font-size:22px;letter-spacing:-.5px}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:#fff;color:#3B2BD6;box-shadow:0 16px 34px -12px rgba(20,10,80,.55)}
+.btn.primary:hover{box-shadow:0 20px 40px -12px rgba(20,10,80,.68)}
+.btn.primary small{font-weight:600;color:#6E64C7;font-size:13px}
+.btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#fff;backdrop-filter:blur(8px)}
+.btn.ghost:hover{background:rgba(255,255,255,.22)}
+
+.meta{
+  display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:10px;
+  margin-top:32px;max-width:520px;
+}
+.meta-item{
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;padding:11px 14px;backdrop-filter:blur(8px);
+}
+.meta-item b{display:block;font-size:20px;line-height:1.2;letter-spacing:-.4px;font-weight:800}
+.meta-item span{display:block;font-size:12.5px;opacity:.86;margin-top:2px;white-space:nowrap}
+@media (max-width:520px){.meta{grid-template-columns:repeat(2,1fr)}}
 
 /* ---- khung điện thoại (ảnh chụp thật) */
-.phone{justify-self:center;width:300px;border-radius:46px;background:#0C0C12;padding:12px;
-  box-shadow:0 40px 80px -30px rgba(10,5,60,.75),inset 0 0 0 2px rgba(255,255,255,.12);transform:rotate(3deg)}
+.phone{
+  justify-self:center;width:296px;border-radius:46px;background:#0C0C14;padding:11px;
+  box-shadow:0 42px 84px -30px rgba(10,5,60,.78),inset 0 0 0 1.5px rgba(255,255,255,.16);
+  transform:rotate(2.5deg);transition:transform .35s ease,box-shadow .35s ease;
+}
+.hero .phone:hover{transform:rotate(0deg) translateY(-4px)}
 .phone img{display:block;width:100%;height:auto;aspect-ratio:922/2048;border-radius:36px;background:#000}
 
 /* ---- ảnh chụp */
-.shots{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:44px}
+.shots{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;margin-top:44px}
 .shots figure{margin:0;text-align:center}
-.shots .phone{transform:none;width:280px;box-shadow:0 30px 60px -28px rgba(40,20,120,.55),inset 0 0 0 2px rgba(255,255,255,.12);transition:transform .25s}
-.shots .phone:hover{transform:translateY(-6px)}
+.shots .phone{
+  transform:none;width:276px;
+  box-shadow:0 30px 64px -28px rgba(40,20,120,.55),inset 0 0 0 1.5px rgba(255,255,255,.14);
+}
+.shots .phone:hover{transform:translateY(-6px);box-shadow:0 36px 72px -28px rgba(70,40,210,.62),inset 0 0 0 1.5px rgba(255,255,255,.22)}
 .shots figcaption{margin-top:16px}
 .shots figcaption b{display:block;font-size:17px}
-.shots figcaption small{display:block;color:var(--t2);font-weight:500;font-size:14px;margin-top:2px}
+.shots figcaption small{display:block;color:var(--t2);font-weight:500;font-size:14px;margin-top:3px}
 
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.phone{transform:none;margin-top:10px}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.phone{transform:none;margin-top:8px}}
 
 /* ---- section chung */
-section{padding:86px 0}
-.kicker{color:var(--b2);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-@media (prefers-color-scheme:dark){.kicker{color:#9D8CFF}}
-h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.2px;line-height:1.12;margin:8px 0 12px}
-.sub{color:var(--t2);max-width:640px;font-size:17px}
+section{padding:86px 0;scroll-margin-top:72px}
+.kicker{color:var(--kicker);font-weight:800;font-size:12.5px;letter-spacing:1.8px;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.1px;line-height:1.14;margin:8px 0 12px;font-weight:800}
+.sub{color:var(--t2);max-width:650px;font-size:17px}
 
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.grid{grid-template-columns:1fr}}
-.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);transition:transform .2s}
-.f:hover{transform:translateY(-3px)}
-.f .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--soft);margin-bottom:14px}
-.f h3{font-size:17px;letter-spacing:-.2px;margin-bottom:6px}
-.f p{color:var(--t2);font-size:14.5px}
+.f{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px;box-shadow:var(--shadow);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.f:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:var(--shadow-lg)}
+.f .ic{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  font-size:22px;background:var(--soft);margin-bottom:14px;
+}
+.f h3{font-size:17px;letter-spacing:-.2px;margin-bottom:6px;font-weight:750}
+.f p{color:var(--t2);font-size:14.5px;line-height:1.58}
 
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
 @media (max-width:760px){.cmp{grid-template-columns:1fr}}
-.cmp .col{border-radius:var(--r);padding:26px;border:1px solid var(--line);background:var(--card)}
-.cmp .col.hi{background:var(--grad);color:#fff;border:0;box-shadow:0 24px 50px -24px rgba(70,40,220,.6)}
-.cmp h3{font-size:19px;margin-bottom:12px}
-.cmp ul{list-style:none;padding:0;display:grid;gap:10px}
-.cmp li{display:flex;gap:10px;font-size:15px}
+.cmp .col{border-radius:var(--r);padding:26px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.cmp .col.hi{background:var(--grad);color:#fff;border:0;box-shadow:0 24px 54px -24px rgba(70,40,220,.65)}
+.cmp h3{font-size:19px;margin-bottom:14px;font-weight:750}
+.cmp ul{list-style:none;padding:0;display:grid;gap:11px}
+.cmp li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.52}
+.cmp .mk{
+  flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:800;margin-top:1px;
+}
+.cmp .col:not(.hi) .mk{background:var(--card2);color:var(--t2)}
+.cmp .col.hi .mk{background:rgba(255,255,255,.22);color:#fff}
 .cmp .col:not(.hi) li{color:var(--t2)}
-.code{display:inline-block;margin-top:22px;font:13.5px ui-monospace,"SF Mono",Menlo,monospace;background:var(--card);border:1px solid var(--line);
-  border-radius:12px;padding:10px 14px;color:var(--t2)}
+.code{
+  display:inline-flex;align-items:center;gap:8px;margin-top:22px;
+  font:600 13.5px ui-monospace,"SF Mono",Menlo,monospace;
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:11px 16px;color:var(--t1);box-shadow:var(--shadow);
+  transition:border-color .15s,transform .15s;
+}
+.code:hover{border-color:var(--line-strong);transform:translateY(-1px)}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;counter-reset:s}
 @media (max-width:820px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
-  background:var(--grad);color:#fff;font-weight:800;margin-bottom:14px}
-.step h3{font-size:17px;margin-bottom:6px}.step p{color:var(--t2);font-size:14.5px}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:24px;position:relative;box-shadow:var(--shadow);
+  transition:border-color .2s,transform .2s;
+}
+.step:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.step::before{
+  counter-increment:s;content:counter(s);display:grid;place-items:center;
+  width:38px;height:38px;border-radius:12px;background:var(--grad);color:#fff;
+  font-weight:800;margin-bottom:14px;box-shadow:0 10px 20px -8px rgba(106,69,255,.65);
+}
+.step h3{font-size:17px;margin-bottom:6px;font-weight:750}
+.step p{color:var(--t2);font-size:14.5px;line-height:1.58}
 
-.faq{max-width:780px;margin-top:30px;display:grid;gap:12px}
-details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
-summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
-summary::after{content:"+";color:var(--b2);font-size:22px;line-height:1;transition:transform .2s}
+.faq{max-width:800px;margin-top:30px;display:grid;gap:12px}
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:18px 22px;box-shadow:var(--shadow);transition:border-color .18s;
+}
+details[open]{border-color:var(--line-strong)}
+summary{
+  cursor:pointer;font-weight:700;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:15.5px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--kicker);font-size:22px;line-height:1;transition:transform .2s;flex:none}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--t2);margin-top:10px;font-size:15px}
+details p{color:var(--t2);margin-top:11px;font-size:15px;line-height:1.6}
 
 /* ---- tác giả */
-.author{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:28px;
-  padding:26px;margin-top:34px;box-shadow:var(--shadow);position:relative;overflow:hidden;flex-wrap:wrap}
+.author{
+  display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);
+  border-radius:28px;padding:28px;margin-top:34px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;flex-wrap:wrap;
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.author:hover{border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .author::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--grad)}
 .av{width:96px;height:96px;border-radius:50%;padding:4px;background:var(--grad);flex:none}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card);border:3px solid var(--card)}
-.author .info{flex:1;min-width:200px}
+.author .info{flex:1;min-width:210px}
 .author h3{font-size:22px;letter-spacing:-.4px}
-.author .login{color:var(--t2)}
-.author .bio{margin:6px 0 10px}
+.author .login{color:var(--t2);font-size:14.5px}
+.author .bio{margin:6px 0 12px;color:var(--t1);font-size:15px}
 .stats{display:flex;gap:8px;flex-wrap:wrap}
 .stats span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}
 .sync{font-size:12.5px;color:var(--t2);margin-top:10px}
 
-footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--t2);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* ---- footer */
+footer{border-top:1px solid var(--line);padding:32px 0 42px;color:var(--t2);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer a{color:var(--t1);font-weight:600}
+footer a:hover{color:var(--kicker)}
+.foot-langs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.foot-langs button{
+  border:1px solid transparent;background:transparent;border-radius:999px;
+  padding:4px 10px;font-size:13px;font-weight:600;color:var(--t2);cursor:pointer;
+  transition:background-color .15s,color .15s,border-color .15s;
+}
+.foot-langs button:hover{color:var(--t1);background:var(--soft)}
+.foot-langs button.active{color:var(--kicker);background:var(--soft);border-color:var(--line-strong)}
 </style>
 </head>
 <body>
@@ -152,8 +306,23 @@ footer a{color:var(--t1);font-weight:600}
       <a href="#install" data-i18n="nav_install">Cài đặt</a>
       <a href="#faq" data-i18n="nav_faq">Hỏi đáp</a>
     </div>
-    <div class="nav-end" style="display:flex;gap:8px">
-      <button class="pill" id="lang">🌐 EN</button>
+    <div class="nav-end">
+      <button class="pill icon-only" id="theme-btn" type="button" title="Giao diện sáng / tối" aria-label="Theme">
+        <svg id="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
+      <div class="lang-wrap" id="lang-wrap">
+        <button class="pill" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="lang-label">VI</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Language">
+          <button class="lang-opt" type="button" role="option" data-lang="vi"><span>Tiếng Việt</span><span><span class="code-tag">VI</span> <span class="chk">✓</span></span></button>
+          <button class="lang-opt" type="button" role="option" data-lang="en"><span>English</span><span><span class="code-tag">EN</span> <span class="chk">✓</span></span></button>
+          <button class="lang-opt" type="button" role="option" data-lang="zh"><span>中文（简体）</span><span><span class="code-tag">中</span> <span class="chk">✓</span></span></button>
+          <button class="lang-opt" type="button" role="option" data-lang="ru"><span>Русский</span><span><span class="code-tag">RU</span> <span class="chk">✓</span></span></button>
+        </div>
+      </div>
       <a class="pill" href="https://github.com/huyzxr/OriginManager">★<span class="gh-txt"> GitHub</span></a>
     </div>
   </div>
@@ -170,10 +339,10 @@ footer a{color:var(--t1);font-weight:600}
         <a class="btn ghost" href="https://github.com/huyzxr/OriginManager"><span data-i18n="source">Xem mã nguồn</span> ↗</a>
       </div>
       <div class="meta">
-        <div><b id="m-ver">–</b><span data-i18n="m_ver">Phiên bản</span></div>
-        <div><b id="m-dl">–</b><span data-i18n="m_dl">Lượt tải</span></div>
-        <div><b id="m-star">–</b><span data-i18n="m_star">Sao GitHub</span></div>
-        <div><b>11+</b>Android</div>
+        <div class="meta-item"><b id="m-ver">–</b><span data-i18n="m_ver">Phiên bản</span></div>
+        <div class="meta-item"><b id="m-dl">–</b><span data-i18n="m_dl">Lượt tải</span></div>
+        <div class="meta-item"><b id="m-star">–</b><span data-i18n="m_star">Sao GitHub</span></div>
+        <div class="meta-item"><b>11+</b><span>Android</span></div>
       </div>
     </div>
 
@@ -217,16 +386,16 @@ footer a{color:var(--t1);font-weight:600}
   <div class="wrap">
     <div class="kicker" data-i18n="k_mod">Đi cùng module</div>
     <h2 data-i18n="h_mod">Mạnh nhất khi có Thermal Killer</h2>
-    <p class="sub" data-i18n="p_mod">Module vivo/iQOO Thermal Killer tắt các cơ chế bóp xung của vivo và giữ đúng mức bạn chọn trong OriginManager.</p>
+    <p class="sub" data-i18n="p_mod">Module vivo/iQOO Thermal Killer (v2.9.14+) tắt các cơ chế bóp xung của vivo và giữ đúng mức bạn chọn trong OriginManager.</p>
     <div class="cmp">
       <div class="col"><h3 data-i18n="c_no">Không có module</h3><ul>
-        <li>○ <span data-i18n="c_no1">vivo (PEM, FAS, thermal…) có thể kéo xung lại</span></li>
-        <li>○ <span data-i18n="c_no2">Mất sau khi khởi động lại</span></li>
-        <li>○ <span data-i18n="c_no3">Khoá bus chỉ giữ tới khi khởi động lại</span></li></ul></div>
+        <li><span class="mk">○</span><span data-i18n="c_no1">vivo (PEM, FAS, thermal…) có thể kéo xung lại</span></li>
+        <li><span class="mk">○</span><span data-i18n="c_no2">Mất sau khi khởi động lại</span></li>
+        <li><span class="mk">○</span><span data-i18n="c_no3">Khoá bus chỉ giữ tới khi khởi động lại</span></li></ul></div>
       <div class="col hi"><h3 data-i18n="c_yes">Có module Thermal Killer</h3><ul>
-        <li>✓ <span data-i18n="c_yes1">Giữ đúng mức bạn chọn, không bị kéo lại</span></li>
-        <li>✓ <span data-i18n="c_yes2">Tự áp lại sau khi root lại</span></li>
-        <li>✓ <span data-i18n="c_yes3">Khoá bus tự thả khi tắt màn hình và ở chế độ Tiết kiệm</span></li></ul></div>
+        <li><span class="mk">✓</span><span data-i18n="c_yes1">Giữ đúng mức bạn chọn, không bị kéo lại</span></li>
+        <li><span class="mk">✓</span><span data-i18n="c_yes2">Tự áp lại sau khi root lại</span></li>
+        <li><span class="mk">✓</span><span data-i18n="c_yes3">Khoá bus tự thả khi tắt màn hình và ở chế độ Tiết kiệm</span></li></ul></div>
     </div>
     <a class="code" href="https://github.com/huyzxr/vivo-iqoo-thermal-killer">🧩 github.com/huyzxr/vivo-iqoo-thermal-killer ↗</a>
   </div>
@@ -252,6 +421,7 @@ footer a{color:var(--t1);font-weight:600}
       <details><summary data-i18n="q1">App có ép xung vượt mức chip không?</summary><p data-i18n="a1">Không. Mức cao nhất do firmware Qualcomm cấp là mức thiết kế của chip; app chỉ cho chọn trong dải đó và không cho hệ thống tự hạ xuống.</p></details>
       <details><summary data-i18n="q2">Có an toàn không? Khởi động lại thì sao?</summary><p data-i18n="a2">Mọi thay đổi chỉ nằm trong RAM, không ghi vào phân vùng hệ thống. Khởi động lại là về mặc định, trừ khi dùng module để giữ.</p></details>
       <details><summary data-i18n="q3">Khoá Tối thiểu = Tối đa có tốn pin không?</summary><p data-i18n="a3">Có — CPU/GPU chạy hết công suất kể cả khi để không. Dùng hằng ngày nên để Tối thiểu thấp, hoặc chuyển nhanh 🎮 / 🔋 trong module.</p></details>
+      <details><summary data-i18n="q5">App báo "Module Thermal Killer … đã cũ"?</summary><p data-i18n="a5">App cần module v2.9.14 trở lên để lưu mức xung và khoá bus vào module. Với bản cũ hơn, app vẫn chỉnh trực tiếp nhưng module có thể kéo xung về mức cũ — hãy cập nhật Thermal Killer.</p></details>
       <details><summary data-i18n="q4">App có thu thập dữ liệu không?</summary><p data-i18n="a4">Không. App chỉ gọi GitHub API công khai để lấy avatar, thông tin tác giả và bản phát hành mới.</p></details>
     </div>
   </div>
@@ -278,21 +448,51 @@ footer a{color:var(--t1);font-weight:600}
 <footer>
   <div class="wrap">
     <span>© 2026 <a href="https://github.com/huyzxr">@huyzxr</a> · <span data-i18n="license">Giấy phép MIT</span></span>
+    <div class="foot-langs" id="foot-langs">
+      <button type="button" data-lang="vi">Tiếng Việt</button>
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="zh">中文</button>
+      <button type="button" data-lang="ru">Русский</button>
+    </div>
     <span><a href="https://github.com/huyzxr/OriginManager">OriginManager</a> · <a href="https://github.com/huyzxr/vivo-iqoo-thermal-killer">Thermal Killer</a></span>
   </div>
 </footer>
 
 <script>
 var OWNER = 'huyzxr', REPO = 'OriginManager';
+var LANGS = ['vi', 'en', 'zh', 'ru'];
+var SHORT = { vi: 'VI', en: 'EN', zh: '中文', ru: 'RU' };
+var TITLES = {
+  vi: 'OriginManager — Chỉnh xung CPU · GPU · Bus bộ nhớ cho vivo / iQOO',
+  en: 'OriginManager — CPU · GPU · memory bus clock tuner for vivo / iQOO',
+  zh: 'OriginManager — vivo / iQOO CPU · GPU · 内存总线调频工具',
+  ru: 'OriginManager — настройка частот CPU · GPU · шины памяти для vivo / iQOO'
+};
+var DESCS = {
+  vi: 'App chỉnh xung nhịp CPU, GPU và bus bộ nhớ đơn giản nhất cho vivo / iQOO chạy OriginOS (Snapdragon) đã root. ~49 KB, 4 ngôn ngữ, mã nguồn mở.',
+  en: 'The simplest CPU, GPU and memory-bus clock tuner for rooted vivo / iQOO phones on OriginOS (Snapdragon). ~49 KB, 4 languages, open source.',
+  zh: '专为已 root 的 vivo / iQOO（OriginOS · 骁龙）打造的极简 CPU、GPU 与内存总线调频工具。约 49 KB，支持 4 种语言，开源免费。',
+  ru: 'Самый простой регулятор частот CPU, GPU и шины памяти для vivo / iQOO с OriginOS (Snapdragon) и root. ~49 КБ, 4 языка, открытый исходный код.'
+};
+var THEME_TIP = {
+  vi: 'Đổi giao diện sáng / tối',
+  en: 'Toggle light / dark theme',
+  zh: '切换浅色 / 深色主题',
+  ru: 'Переключить светлую / тёмную тему'
+};
+
 var I18N = {
-  vi: {},   // văn bản gốc trong HTML
+  vi: {},
   en: {
     nav_features:'Features', nav_shots:'Screenshots', nav_module:'Module', nav_install:'Install', nav_faq:'FAQ',
-    chip:'Open source · free', lead:'The simplest CPU, GPU and memory-bus clock tuner for vivo / iQOO phones on OriginOS. One screen, no ads, only ~49 KB.',
+    chip:'Open source · free',
+    lead:'The simplest CPU, GPU and memory-bus clock tuner for vivo / iQOO phones on OriginOS. One screen, no ads, only ~49 KB.',
     download:'Download APK', source:'View source', m_ver:'Version', m_dl:'Downloads', m_star:'GitHub stars',
     k_shot:'Screenshots', h_shot:'The real thing on an iQOO Z9 Turbo', p_shot:'Captured on the device: Snapdragon 8s Gen 3 · OriginOS · Android 16.',
-    sh1:'Per-cluster CPU', sh1d:'Live clocks · temperatures · governor', sh2:'GPU & memory bus', sh2d:'Lock DDR · LLCC · L3 at maximum',
-    k_feat:'Features', h_feat:'Everything you need, on one screen', p_feat:'No cluttered menus, no ads. Open the app, see your clocks, pick a level and tap Apply.',
+    sh1:'Per-cluster CPU', sh1d:'Live clocks · temperatures · governor',
+    sh2:'GPU & memory bus', sh2d:'Lock DDR · LLCC · L3 at maximum',
+    k_feat:'Features', h_feat:'Everything you need, on one screen',
+    p_feat:'No cluttered menus, no ads. Open the app, see your clocks, pick a level and tap Apply.',
     f1:'Per-cluster CPU', f1d:'Maximum · Minimum · Governor for each cluster, live clock every second.',
     f2:'Adreno GPU', f2d:'Pick the GPU range from the chip\'s real frequency table.',
     f3:'Memory bus', f3d:'Lock DDR · LLCC · L3 at maximum for smoother frame pacing — no overclocking.',
@@ -301,7 +501,8 @@ var I18N = {
     f6:'All boost steps', f6d:'Adds the top step (2803 / 3014 MHz) the system list leaves out.',
     f7:'4 languages', f7d:'Tiếng Việt · English · 中文 · Русский, switch instantly.',
     f8:'Ultra light', f8d:'~49 KB, no third-party libraries, light / dark with the system.',
-    k_mod:'Better together', h_mod:'Strongest with Thermal Killer', p_mod:'The vivo/iQOO Thermal Killer module disables vivo\'s throttling and keeps exactly the clocks you choose in OriginManager.',
+    k_mod:'Better together', h_mod:'Strongest with Thermal Killer',
+    p_mod:'The vivo/iQOO Thermal Killer module (v2.9.14+) disables vivo\'s throttling and keeps exactly the clocks you choose in OriginManager.',
     c_no:'Without the module', c_no1:'vivo (PEM, FAS, thermal…) may pull clocks back', c_no2:'Lost after a reboot', c_no3:'Bus lock lasts until reboot',
     c_yes:'With Thermal Killer', c_yes1:'Keeps exactly your clocks', c_yes2:'Re-applied after re-rooting', c_yes3:'Bus lock released while the screen is off and in Power saving',
     k_inst:'Install', h_inst:'Three steps and done',
@@ -312,31 +513,213 @@ var I18N = {
     q1:'Does it overclock beyond the chip?', a1:'No. The top step from Qualcomm firmware is the chip\'s design limit; the app lets you pick within that range and stops the system from lowering it.',
     q2:'Is it safe? What about reboots?', a2:'All changes live in RAM — nothing is written to system partitions. A reboot restores defaults unless the module keeps them.',
     q3:'Does Minimum = Maximum drain the battery?', a3:'Yes — CPU/GPU run flat out even when idle. Keep the minimum low for daily use, or use the module\'s 🎮 / 🔋 quick switch.',
+    q5:'The app says "Thermal Killer module … is outdated"?', a5:'The app needs module v2.9.14 or newer to save clocks and the bus lock into the module. With an older version it still sets clocks directly, but the module may pull them back — please update Thermal Killer.',
     q4:'Does the app collect data?', a4:'No. It only calls the public GitHub API for the avatar, author info and latest release.',
     k_auth:'Author', h_auth:'Made by an iQOO user', follow:'Follow on GitHub ↗', license:'MIT License'
+  },
+  zh: {
+    nav_features:'功能特性', nav_shots:'界面截图', nav_module:'配套模块', nav_install:'安装步骤', nav_faq:'常见问题',
+    chip:'开源 · 免费',
+    lead:'专为 vivo / iQOO（OriginOS）打造的极简 CPU、GPU 与内存总线调频应用。单页操作，无广告，仅约 49 KB。',
+    download:'下载 APK', source:'查看源码', m_ver:'最新版本', m_dl:'总下载量', m_star:'GitHub 星标',
+    k_shot:'界面截图', h_shot:'iQOO Z9 Turbo 实机界面', p_shot:'真机实拍：骁龙 8s Gen 3 · OriginOS · Android 16。',
+    sh1:'分核心簇 CPU', sh1d:'实时频率 · 实时温度 · 调速器',
+    sh2:'GPU 与内存总线', sh2d:'将 DDR · LLCC · L3 锁定在最高频率',
+    k_feat:'功能特性', h_feat:'所需一切，尽在一屏',
+    p_feat:'没有繁杂菜单，没有广告。打开即看实时频率，选好档位点“应用”即可。',
+    f1:'分簇调控 CPU', f1d:'为小核 / 大核 / 超大核分别设置最高、最低频率与调速器，每秒刷新实时频率。',
+    f2:'Adreno GPU', f2d:'直接按芯片真实频表选择 GPU 最高与最低频率范围。',
+    f3:'内存总线', f3d:'一键将 DDR · LLCC · L3 锁定在最高频率，帧率更稳定——非超频，安全可靠。',
+    f4:'实时温度', f4d:'页面顶部实时显示 CPU、GPU、机身和电池温度。',
+    f5:'安全应用', f5d:'写入后自动回读校验，提示被系统限制的档位。所有修改仅在内存中生效。',
+    f6:'补全最高档位', f6d:'自动补全系统列表中遗漏的最高加速频点（如 2803 / 3014 MHz）。',
+    f7:'4 种语言', f7d:'Tiếng Việt · English · 中文 · Русский，应用内即时切换无需重启。',
+    f8:'极致轻量', f8d:'仅约 49 KB，零第三方依赖，自动跟随系统浅色 / 深色主题。',
+    k_mod:'强强联合', h_mod:'搭配 Thermal Killer 发挥全力',
+    p_mod:'搭配 vivo/iQOO Thermal Killer 模块（v2.9.14+）可关闭 vivo 限频机制，持久保持你在 OriginManager 中选定的频率。',
+    c_no:'未安装模块', c_no1:'vivo（PEM、FAS、温控等）可能会把频率拉回', c_no2:'重启手机后恢复默认', c_no3:'总线锁定仅保持到重启前',
+    c_yes:'搭配 Thermal Killer', c_yes1:'持久保持你设定的精确频率，不被系统拉回', c_yes2:'重新 root 后自动重新应用', c_yes3:'熄屏及省电模式下自动释放总线锁定',
+    k_inst:'安装步骤', h_inst:'三步即可上手',
+    s1:'下载 APK', s1d:'从 GitHub Releases 下载最新版本，像普通应用一样安装。',
+    s2:'授予 root 权限', s2d:'打开 SukiSU / KernelSU / Magisk → 超级用户 → 为 OriginManager 授权。',
+    s3:'调节并应用', s3d:'按核心簇选择频率并点击“应用”；安装模块后将持续保持设定。',
+    k_faq:'常见问题', h_faq:'常见问题解答',
+    q1:'会超频超过芯片设计上限吗？', a1:'不会。频表来自高通官方固件，最高档即为芯片设计上限；应用仅允许在该范围内选择，并防止系统自行降频。',
+    q2:'安全吗？重启后会怎样？', a2:'所有改动都只在内存（/sys）中生效，不写入系统分区。重启后即恢复默认，除非搭配模块自动保持。',
+    q3:'把最低频率设为等于最高频率会很耗电吗？', a3:'会的——即使待机时 CPU/GPU 也会满频运行。日常使用建议保持较低的最低频率，或用模块快速切换 🎮 游戏 / 🔋 省电模式。',
+    q5:'应用提示“Thermal Killer 模块 … 版本过旧”怎么办？', a5:'需要 Thermal Killer v2.9.14 及以上版本才能把频率和总线锁定保存到模块中。旧版模块下应用仍可直接改频，但可能被模块改回——请更新 Thermal Killer。',
+    q4:'应用会收集个人数据吗？', a4:'不会。应用仅调用公开的 GitHub API 以获取作者头像、主页信息及最新版本。',
+    k_auth:'作者', h_auth:'由一位 iQOO 用户打造', follow:'在 GitHub 上关注 ↗', license:'MIT 许可证'
+  },
+  ru: {
+    nav_features:'Возможности', nav_shots:'Скриншоты', nav_module:'Модуль', nav_install:'Установка', nav_faq:'Вопросы',
+    chip:'Открытый код · бесплатно',
+    lead:'Самый простой регулятор частот CPU, GPU и шины памяти для vivo / iQOO на OriginOS. Один экран, без рекламы, всего ~49 КБ.',
+    download:'Скачать APK', source:'Исходный код', m_ver:'Версия', m_dl:'Загрузки', m_star:'Звёзды GitHub',
+    k_shot:'Скриншоты', h_shot:'Реальный интерфейс на iQOO Z9 Turbo', p_shot:'Снято на устройстве: Snapdragon 8s Gen 3 · OriginOS · Android 16.',
+    sh1:'CPU по кластерам', sh1d:'Живые частоты · температуры · регулятор',
+    sh2:'GPU и шина памяти', sh2d:'Фиксация DDR · LLCC · L3 на максимуме',
+    k_feat:'Возможности', h_feat:'Всё нужное — на одном экране',
+    p_feat:'Никаких лишних меню и рекламы. Откройте приложение, посмотрите частоты, выберите уровень и нажмите «Применить».',
+    f1:'CPU по кластерам', f1d:'Максимум · Минимум · Регулятор для каждого кластера, текущая частота каждую секунду.',
+    f2:'GPU Adreno', f2d:'Выбор диапазона частот GPU по реальной таблице чипа.',
+    f3:'Шина памяти', f3d:'Фиксация DDR · LLCC · L3 на максимуме для ровного фреймтайма — без разгона.',
+    f4:'Температуры в реальном времени', f4d:'CPU, GPU, корпус и батарея прямо вверху экрана.',
+    f5:'Безопасное применение', f5d:'Перечитывает значения после записи и показывает ограничения системы. Изменения только в ОЗУ.',
+    f6:'Все ступени буста', f6d:'Добавляет верхние частоты (2803 / 3014 МГц), которых нет в системном списке.',
+    f7:'4 языка', f7d:'Tiếng Việt · English · 中文 · Русский — мгновенное переключение без перезапуска.',
+    f8:'Сверхлёгкое', f8d:'~49 КБ, без сторонних библиотек, светлая и тёмная тема по системе.',
+    k_mod:'Вместе лучше', h_mod:'Максимум возможностей с Thermal Killer',
+    p_mod:'Модуль vivo/iQOO Thermal Killer (v2.9.14+) отключает троттлинг vivo и удерживает именно те частоты, что вы выбрали в OriginManager.',
+    c_no:'Без модуля', c_no1:'vivo (PEM, FAS, thermal…) может вернуть частоты обратно', c_no2:'Сбрасывается после перезагрузки', c_no3:'Фиксация шины действует только до перезагрузки',
+    c_yes:'С модулем Thermal Killer', c_yes1:'Точно удерживает ваши частоты без откатов', c_yes2:'Автоматически применяется снова после повторного root', c_yes3:'Фиксация шины снимается при выключенном экране и в режиме «Экономия»',
+    k_inst:'Установка', h_inst:'Всего три шага',
+    s1:'Скачайте APK', s1d:'Загрузите свежую сборку из GitHub Releases и установите как обычное приложение.',
+    s2:'Выдайте root-доступ', s2d:'SukiSU / KernelSU / Magisk → Суперпользователь → разрешите OriginManager.',
+    s3:'Настройте и примените', s3d:'Выберите частоты по кластерам и нажмите «Применить». С модулем они сохранятся.',
+    k_faq:'Вопросы и ответы', h_faq:'Часто задаваемые вопросы',
+    q1:'Приложение разгоняет чип выше предела?', a1:'Нет. Верхняя ступень из прошивки Qualcomm — это штатный предел чипа; приложение позволяет выбирать внутри этого диапазона и не даёт системе снижать частоту.',
+    q2:'Это безопасно? Что будет после перезагрузки?', a2:'Все изменения хранятся только в ОЗУ (/sys) и не затрагивают системные разделы. Перезагрузка вернёт стандартные настройки, если их не удерживает модуль.',
+    q3:'Фиксация Минимум = Максимум сильно сажает батарею?', a3:'Да — CPU и GPU работают на полной мощности даже в простое. Для повседневного использования оставляйте минимум низким или переключайте 🎮 / 🔋 в модуле.',
+    q5:'Приложение пишет «Модуль Thermal Killer … устарел»?', a5:'Для сохранения частот и фиксации шины нужен модуль v2.9.14 или новее. Со старой версией частоты всё равно применяются напрямую, но модуль может откатить их — обновите Thermal Killer.',
+    q4:'Приложение собирает какие-либо данные?', a4:'Нет. Оно обращается только к публичному API GitHub за аватаром, профилем автора и последним релизом.',
+    k_auth:'Автор', h_auth:'Создано пользователем iQOO', follow:'Подписаться на GitHub ↗', license:'Лицензия MIT'
   }
 };
-var EN_TITLE = 'OriginManager — CPU · GPU · memory bus clock tuner for vivo / iQOO';
-var LANG = localStorage.getItem('om_lang') || ((navigator.language || '').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en');
-var ORIG = {}, ORIG_TITLE = document.title, DATA = {};
+
+function detectLang(){
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q && LANGS.indexOf(q.toLowerCase()) >= 0) return q.toLowerCase();
+  var saved = localStorage.getItem('om_lang');
+  if (saved && LANGS.indexOf(saved) >= 0) return saved;
+  var nav = (navigator.language || '').toLowerCase();
+  if (nav.indexOf('vi') === 0) return 'vi';
+  if (nav.indexOf('zh') === 0) return 'zh';
+  if (nav.indexOf('ru') === 0) return 'ru';
+  return 'en';
+}
+
+var LANG = detectLang();
+var ORIG = {}, DATA = {};
 
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || ORIG[k] || ''; }
-function applyLang(l){
-  LANG = l; localStorage.setItem('om_lang', l);
-  document.documentElement.lang = l;
-  document.title = l === 'en' ? EN_TITLE : ORIG_TITLE;
+
+function applyLang(l, updateUrl){
+  if (LANGS.indexOf(l) < 0) l = 'en';
+  LANG = l;
+  localStorage.setItem('om_lang', l);
+  document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
+  document.title = TITLES[l] || TITLES.vi;
+  var md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute('content', DESCS[l] || DESCS.vi);
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     var k = el.getAttribute('data-i18n');
     if (!(k in ORIG)) ORIG[k] = el.textContent;
     el.textContent = t(k);
   });
-  document.getElementById('lang').textContent = '🌐 ' + (l === 'vi' ? 'EN' : 'VI');
+  document.getElementById('lang-label').textContent = SHORT[l] || 'EN';
+  var tb = document.getElementById('theme-btn');
+  if (tb) { tb.title = THEME_TIP[l] || THEME_TIP.en; tb.setAttribute('aria-label', tb.title); }
+  document.querySelectorAll('[data-lang]').forEach(function(btn){
+    var active = btn.getAttribute('data-lang') === l;
+    btn.classList.toggle('active', active);
+    if (btn.getAttribute('role') === 'option') btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  if (updateUrl && history.replaceState) {
+    var url = new URL(location.href);
+    url.searchParams.set('lang', l);
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }
   render();
 }
-document.getElementById('lang').onclick = function(){ applyLang(LANG === 'vi' ? 'en' : 'vi'); };
 
-function fmt(n){ return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', LANG === 'vi' ? ',' : '.') + 'k' : String(n); }
-function kb(b){ return Math.round(b / 1024) + ' KB'; }
+/* ---- dropdown ngôn ngữ */
+var langWrap = document.getElementById('lang-wrap');
+var langBtn = document.getElementById('lang-btn');
+function setMenu(open){
+  langWrap.classList.toggle('open', open);
+  langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+langBtn.addEventListener('click', function(e){
+  e.stopPropagation();
+  setMenu(!langWrap.classList.contains('open'));
+});
+document.querySelectorAll('[data-lang]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    applyLang(btn.getAttribute('data-lang'), true);
+    setMenu(false);
+  });
+});
+document.addEventListener('click', function(e){
+  if (!langWrap.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') setMenu(false);
+});
+
+/* ---- sáng / tối */
+var themeBtn = document.getElementById('theme-btn');
+var themeIco = document.getElementById('theme-ico');
+var SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>';
+var MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+function isDarkNow(){
+  var forced = document.documentElement.getAttribute('data-theme');
+  if (forced) return forced === 'dark';
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function syncThemeIcon(){
+  themeIco.innerHTML = isDarkNow() ? SUN_SVG : MOON_SVG;
+}
+(function initTheme(){
+  var saved = localStorage.getItem('om_theme');
+  if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  syncThemeIcon();
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', syncThemeIcon);
+  }
+})();
+themeBtn.addEventListener('click', function(){
+  var next = isDarkNow() ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('om_theme', next);
+  syncThemeIcon();
+});
+
+/* ---- định dạng số & dữ liệu GitHub */
+function fmt(n){
+  var comma = LANG === 'vi' || LANG === 'ru';
+  if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', comma ? ',' : '.') + 'k';
+  return String(n);
+}
+function kb(b){
+  return Math.round(b / 1024) + (LANG === 'ru' ? ' КБ' : ' KB');
+}
+function fmtRepos(n){
+  if (LANG === 'zh') return n + ' 个仓库';
+  if (LANG === 'ru') return 'репозиториев: ' + n;
+  if (LANG === 'en') return n + ' repo' + (n === 1 ? '' : 's');
+  return n + ' repo';
+}
+function fmtFollowers(n){
+  if (LANG === 'zh') return n + ' 位关注者';
+  if (LANG === 'ru') return 'подписчиков: ' + n;
+  if (LANG === 'en') return n + ' follower' + (n === 1 ? '' : 's');
+  return n + ' người theo dõi';
+}
+function fmtStars(n){
+  if (LANG === 'zh') return n + ' 星标';
+  if (LANG === 'ru') return 'звёзд: ' + n;
+  if (LANG === 'en') return n + ' star' + (n === 1 ? '' : 's');
+  return n + ' sao';
+}
+function fmtSync(hh){
+  if (LANG === 'zh') return '● 头像实时同步自 GitHub · ' + hh;
+  if (LANG === 'ru') return '● Аватар синхронизирован с GitHub · ' + hh;
+  if (LANG === 'en') return '● Avatar synced live from GitHub · ' + hh;
+  return '● Avatar tự đồng bộ từ GitHub · ' + hh;
+}
 
 function render(){
   var r = DATA.release, u = DATA.user, repo = DATA.repo;
@@ -353,17 +736,17 @@ function render(){
   }
   if (repo) {
     document.getElementById('m-star').textContent = fmt(repo.stargazers_count);
-    document.getElementById('a-star').textContent = '⭐ ' + repo.stargazers_count + ' ' + (LANG === 'vi' ? 'sao' : 'stars');
+    document.getElementById('a-star').textContent = '⭐ ' + fmtStars(repo.stargazers_count);
   }
   if (u) {
     document.getElementById('a-name').textContent = u.name || u.login;
     document.getElementById('a-bio').textContent = u.bio || '';
-    document.getElementById('a-repos').textContent = '📁 ' + u.public_repos + ' repo' + (LANG === 'en' && u.public_repos !== 1 ? 's' : '');
-    document.getElementById('a-fol').textContent = '👥 ' + u.followers + ' ' + (LANG === 'vi' ? 'người theo dõi' : 'followers');
+    document.getElementById('a-repos').textContent = '📁 ' + fmtRepos(u.public_repos);
+    document.getElementById('a-fol').textContent = '👥 ' + fmtFollowers(u.followers);
   }
   if (DATA.at) {
     var d = new Date(DATA.at), hh = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-    document.getElementById('a-sync').textContent = '● ' + (LANG === 'vi' ? 'Avatar tự đồng bộ từ GitHub · ' : 'Avatar synced live from GitHub · ') + hh;
+    document.getElementById('a-sync').textContent = fmtSync(hh);
   }
 }
 
@@ -376,7 +759,6 @@ function load(){
     .then(function(res){
       if (res[0]) {
         DATA.user = res[0]; DATA.at = Date.now();
-        // avatar luôn mới (chống cache): thêm tham số thời gian
         document.getElementById('a-img').src = res[0].avatar_url + '&s=200&t=' + Math.floor(Date.now() / 300000);
       }
       if (res[1]) DATA.repo = res[1];
@@ -385,7 +767,7 @@ function load(){
     });
 }
 
-applyLang(LANG);
+applyLang(LANG, false);
 load();
 setInterval(load, 5 * 60 * 1000);
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });

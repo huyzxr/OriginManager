@@ -1,0 +1,125 @@
+<div align="center">
+
+<img src="art/banner-zh.svg" alt="OriginManager — vivo / iQOO CPU · GPU · 内存总线调频工具" width="100%">
+
+🌐 [Tiếng Việt](README.md) · [English](README.en.md) · **中文** · [Русский](README.ru.md)
+
+[![版本](https://img.shields.io/github/v/release/huyzxr/OriginManager?style=for-the-badge&color=6A45FF&label=%E7%89%88%E6%9C%AC)](https://github.com/huyzxr/OriginManager/releases/latest)
+[![下载量](https://img.shields.io/github/downloads/huyzxr/OriginManager/total?style=for-the-badge&color=2D6BFF&label=%E4%B8%8B%E8%BD%BD%E9%87%8F)](https://github.com/huyzxr/OriginManager/releases)
+[![许可证](https://img.shields.io/github/license/huyzxr/OriginManager?style=for-the-badge&color=B43CF0&label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](LICENSE)
+<br>
+![Android 11+](https://img.shields.io/badge/Android-11%2B-34C759?style=flat-square&logo=android&logoColor=white)
+![Root](https://img.shields.io/badge/Root-SukiSU%20%7C%20KernelSU%20%7C%20Magisk-FF9500?style=flat-square)
+![体积](https://img.shields.io/badge/APK-~49%20KB-8E5CFF?style=flat-square)
+![语言](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
+
+### [⬇️ 下载最新 APK](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 介绍页面](https://huyzxr.github.io/OriginManager/?lang=zh) · [🧩 Thermal Killer 模块](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
+
+</div>
+
+---
+
+**OriginManager** 是专为已 root 的 vivo / iQOO（OriginOS · 骁龙）设备打造的**极简**调频应用。单页设计，无广告，无第三方依赖库，体积仅约 **49 KB**。
+
+> 📱 实测机型：**iQOO Z9 Turbo**（骁龙 8s Gen 3 · OriginOS · Android 16），使用 **SukiSU (KernelSU)**。
+
+## ✨ 功能特性
+
+| | |
+| :--- | :--- |
+| 🧠 **分核心簇调控 CPU** | 小核簇 / 大核簇 / 超大核：每秒刷新实时频率，支持选择 **最高 · 最低 · 调速器**。自动补全 `scaling_available_frequencies` 中遗漏的最高加速频点（如 2803 / 3014 MHz）。 |
+| 🎮 **Adreno GPU** | 按 GPU 真实频表自由选择最高 / 最低频率。 |
+| ⚡ **内存总线** | 实时查看内存 (DDR)、LLCC 缓存与 L3 缓存频率。提供 **锁定在最高频率** 开关以获得更稳定的帧率——非超频，严格保持在芯片安全范围内。 |
+| 🌡️ **实时温度** | 顶部实时显示 CPU · GPU · 机身 · 电池温度。 |
+| ✅ **安全应用** | 写入后自动回读校验并提示被系统限制的档位；点击 **默认** 一键恢复完整频段。 |
+| 🌐 **4 种语言** | Tiếng Việt · English · 中文 · Русский —— 点击 🌐 即时切换，默认自动跟随系统语言。 |
+| 👤 **作者与源码** | GitHub 头像自动同步，自动检查新版本更新。 |
+| 🌓 **浅色 / 深色** | 自动跟随系统主题。 |
+
+## 📸 界面截图
+
+<p align="center"><img src="art/showcase.png" alt="OriginManager 界面" width="860"></p>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="art/screenshots/cpu.jpg" width="270" alt="CPU"><br><sub><b>分核心簇 CPU · 实时温度</b></sub></td>
+    <td align="center"><img src="art/screenshots/gpu-bus.jpg" width="270" alt="GPU 与内存总线"><br><sub><b>GPU · 内存总线 · 应用</b></sub></td>
+  </tr>
+</table>
+
+## 🧩 搭配 Thermal Killer 模块使用
+
+与 **[vivo/iQOO Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)**（v2.9.14+）模块配合可发挥最强效果：
+
+| 未安装模块 | 搭配模块 |
+| :--- | :--- |
+| 频率可以生效，但 vivo（PEM、FAS、温控等）可能会把频率拉回 | 模块关闭 vivo 限频机制，**持久保持你选择的精确频率** |
+| 重启手机后失效 | 重新 root 后自动重新应用 |
+| 总线锁定仅保持到重启前 | 由模块持续保持锁定，**熄屏或 🔋 省电模式下自动释放** |
+
+点击 **应用** → 应用会将你选择的精确频率直接发送给模块（`service.sh --save-clocks`），避免误保存 vivo 触控升频临时拉高的频率下限。
+
+## 📥 安装步骤
+
+1. 在 [Releases](https://github.com/huyzxr/OriginManager/releases/latest) 下载 **`OriginManager-vX.Y.apk`** 并像普通应用一样安装。
+2. 打开 **SukiSU / KernelSU / Magisk → 超级用户** → 为 **OriginManager** 授予 root 权限。
+3. 打开应用。如提示 *未获得 root 权限*，点击 **重试** 即可。
+
+## ❓ 常见问题
+
+<details>
+<summary><b>应用会超频超过芯片设计上限吗？</b></summary>
+
+不会。频率表由高通官方固件提供，表中的最高档位就是芯片的设计上限。应用仅允许你在该范围内选择，并阻止系统自行降频。若要超频超过上限，需要刷入自定义内核（需解锁 Bootloader）。
+</details>
+
+<details>
+<summary><b>安全吗？重启后会怎样？</b></summary>
+
+所有更改仅存在于内存（`/sys`）中，不会写入系统分区。重启设备后即恢复默认设置——除非你搭配 Thermal Killer 模块来持续保持频率。
+</details>
+
+<details>
+<summary><b>把最低频率锁定为等于最高频率会很耗电吗？</b></summary>
+
+会的。即使在待机状态下 CPU/GPU 也会满频运行，发热量和耗电量都会明显增加。日常使用建议将最低频率设低；模块内支持一键切换 🎮 游戏模式 / 🔋 省电模式。
+</details>
+
+<details>
+<summary><b>应用提示“Thermal Killer 模块 … 版本过旧”？</b></summary>
+
+应用需要 **v2.9.14 及以上版本** 的模块才能将频率和总线锁定保存到模块中。旧版模块下应用仍可直接改频，但模块可能会把频率改回旧值。请前往 [Thermal Killer Releases](https://github.com/huyzxr/vivo-iqoo-thermal-killer/releases/latest) 下载新版或在 root 管理器中点击更新。
+</details>
+
+<details>
+<summary><b>应用会收集任何数据吗？</b></summary>
+
+不会。应用仅调用公开的 GitHub API 以获取作者头像、主页信息及最新版本。
+</details>
+
+## 🛠️ 从源码构建
+
+无需 Gradle —— 仅需 JDK 17+ 与 Android SDK（build-tools 36，platforms 36 + 28）：
+
+```sh
+git clone https://github.com/huyzxr/OriginManager.git
+cd OriginManager
+./build.sh          # → dist/OriginManager-vX.Y.apk
+```
+
+<sub>构建流程：<code>aapt2</code> → <code>javac</code> → <code>d8</code> → <code>apksigner</code>。首次运行 <code>build.sh</code> 会自动在 <code>keystore/</code> 中生成签名密钥（已加入 <code>.gitignore</code>）。</sub>
+
+## 👤 作者
+
+<table>
+  <tr>
+    <td><a href="https://github.com/huyzxr"><img src="https://github.com/huyzxr.png?size=160" width="80" alt="huyzxr"></a></td>
+    <td><b><a href="https://github.com/huyzxr">@huyzxr</a></b><br>OriginManager · <a href="https://github.com/huyzxr/vivo-iqoo-thermal-killer">vivo/iQOO Thermal Killer</a></td>
+  </tr>
+</table>
+
+如果觉得好用，欢迎给仓库点一个 ⭐！
+
+## 📄 许可证
+
+本项目基于 [MIT](LICENSE) 许可证开源。

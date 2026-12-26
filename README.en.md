@@ -2,7 +2,7 @@
 
 <img src="art/banner-en.png" alt="OriginManager — CPU · GPU · memory bus clock tuner for vivo / iQOO" width="100%">
 
-[Tiếng Việt](README.md) · **English**
+🌐 [Tiếng Việt](README.md) · **English** · [中文](README.zh.md) · [Русский](README.ru.md)
 
 [![Release](https://img.shields.io/github/v/release/huyzxr/OriginManager?style=for-the-badge&color=6A45FF)](https://github.com/huyzxr/OriginManager/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/huyzxr/OriginManager/total?style=for-the-badge&color=2D6BFF)](https://github.com/huyzxr/OriginManager/releases)
@@ -13,7 +13,7 @@
 ![Size](https://img.shields.io/badge/APK-~49%20KB-8E5CFF?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
-### [⬇️ Download latest APK](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Website](https://huyzxr.github.io/OriginManager/) · [🧩 Thermal Killer module](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
+### [⬇️ Download latest APK](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Website](https://huyzxr.github.io/OriginManager/?lang=en) · [🧩 Thermal Killer module](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
 
 </div>
 

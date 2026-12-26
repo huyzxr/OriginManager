@@ -2,7 +2,7 @@
 
 <img src="art/banner.png" alt="OriginManager — chỉnh xung CPU · GPU · Bus bộ nhớ cho vivo / iQOO" width="100%">
 
-**Tiếng Việt** · [English](README.en.md)
+🌐 **Tiếng Việt** · [English](README.en.md) · [中文](README.zh.md) · [Русский](README.ru.md)
 
 [![Phiên bản](https://img.shields.io/github/v/release/huyzxr/OriginManager?style=for-the-badge&color=6A45FF&label=Phi%C3%AAn%20b%E1%BA%A3n)](https://github.com/huyzxr/OriginManager/releases/latest)
 [![Lượt tải](https://img.shields.io/github/downloads/huyzxr/OriginManager/total?style=for-the-badge&color=2D6BFF&label=L%C6%B0%E1%BB%A3t%20t%E1%BA%A3i)](https://github.com/huyzxr/OriginManager/releases)
@@ -13,7 +13,7 @@
 ![Dung lượng](https://img.shields.io/badge/APK-~49%20KB-8E5CFF?style=flat-square)
 ![Ngôn ngữ](https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
-### [⬇️ Tải APK mới nhất](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Trang giới thiệu](https://huyzxr.github.io/OriginManager/) · [🧩 Module Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
+### [⬇️ Tải APK mới nhất](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Trang giới thiệu](https://huyzxr.github.io/OriginManager/?lang=vi) · [🧩 Module Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
 
 </div>
 
