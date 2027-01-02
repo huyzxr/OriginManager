@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /** Từ điển 4 ngôn ngữ: Tiếng Việt, English, 中文（简体）, Русский. Đổi ngay trong app, nhớ lựa chọn. */
-final class I18n {
+public final class I18n {
     static final String[] LANGS = {"vi", "en", "zh", "ru"};
     static final String[] NAMES = {"Tiếng Việt", "English", "中文（简体）", "Русский"};
     static final String[] SHORT = {"VI", "EN", "中", "RU"};
@@ -221,9 +221,19 @@ final class I18n {
         p("sync_at", "Tự đồng bộ từ GitHub · lần cuối {t}", "Synced from GitHub · last {t}", "已从 GitHub 同步 · 上次 {t}", "Синхронизировано с GitHub · {t}");
         p("browser_fail", "Không mở được trình duyệt", "Could not open the browser", "无法打开浏览器", "Не удалось открыть браузер");
 
-        // ---- ngôn ngữ
+        // ---- ngôn ngữ & giao diện Glasmio
         p("lang_title", "Ngôn ngữ", "Language", "语言", "Язык");
         p("lang_set", "Ngôn ngữ: Tiếng Việt", "Language: English", "语言：中文", "Язык: русский");
+        p("ui_section", "Giao diện Glasmio", "Glasmio appearance", "Glasmio 外观", "Оформление Glasmio");
+        p("ui_theme", "Chế độ màu", "Appearance", "外观模式", "Тема");
+        p("ui_theme_sys", "Hệ thống", "System", "跟随系统", "Система");
+        p("ui_theme_light", "Sáng", "Light", "浅色", "Светлая");
+        p("ui_theme_dark", "Tối", "Dark", "深色", "Тёмная");
+        p("ui_liquid", "Hiệu ứng Liquid Glass", "Liquid Glass refraction", "Liquid Glass 折射效果", "Эффект Liquid Glass");
+        p("ui_blur_bar", "Làm mờ dần thanh tiêu đề", "Progressive blur header", "顶栏渐进模糊", "Размытие заголовка");
+        p("ui_reduce_t", "Giảm độ trong suốt", "Reduce transparency", "降低透明度", "Снизить прозрачность");
+        p("discard", "Hủy", "Discard", "撤销", "Отмена");
+        p("done", "Xong", "Done", "完成", "Готово");
     }
 
     static String t(String key, Object... kv) {

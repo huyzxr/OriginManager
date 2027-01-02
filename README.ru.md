@@ -8,9 +8,10 @@
 [![Загрузки](https://img.shields.io/github/downloads/huyzxr/OriginManager/total?style=for-the-badge&color=2D6BFF&label=%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8)](https://github.com/huyzxr/OriginManager/releases)
 [![Лицензия](https://img.shields.io/github/license/huyzxr/OriginManager?style=for-the-badge&color=B43CF0&label=%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F)](LICENSE)
 <br>
-![Android 11+](https://img.shields.io/badge/Android-11%2B-34C759?style=flat-square&logo=android&logoColor=white)
+![Android 12+](https://img.shields.io/badge/Android-12%2B-34C759?style=flat-square&logo=android&logoColor=white)
 ![Root](https://img.shields.io/badge/Root-SukiSU%20%7C%20KernelSU%20%7C%20Magisk-FF9500?style=flat-square)
-![Размер](https://img.shields.io/badge/APK-~85%20%D0%9A%D0%91-8E5CFF?style=flat-square)
+![Размер](https://img.shields.io/badge/APK-~6.6%20%D0%9C%D0%91-8E5CFF?style=flat-square)
+![UI](https://img.shields.io/badge/UI-Glasmio%20Liquid%20Glass-2D6BFF?style=flat-square)
 ![Языки](https://img.shields.io/badge/%D0%AF%D0%B7%D1%8B%D0%BA%D0%B8-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
 ### [⬇️ Скачать последний APK](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Сайт проекта](https://huyzxr.github.io/OriginManager/?lang=ru) · [🧩 Модуль Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
@@ -19,7 +20,7 @@
 
 ---
 
-**OriginManager** — **сверхлёгкий** регулятор частот и монитор железа для смартфонов vivo / iQOO с OriginOS (Snapdragon) и root-доступом. Без рекламы и сторонних библиотек — всего около **85 КБ**.
+**OriginManager** — регулятор частот и монитор железа в стиле **iOS 27 Liquid Glass ([Glasmio](https://github.com/NEORUAA/Glasmio))** для смартфонов vivo / iQOO с OriginOS (Snapdragon) и root-доступом. Без рекламы, около **6.6 МБ** (с оптимизированными SF Symbols).
 
 > 📱 Протестировано на **iQOO Z9 Turbo** (Snapdragon 8s Gen 3 · OriginOS · Android 16) с **SukiSU (KernelSU)**.
 
@@ -27,8 +28,9 @@
 
 | | |
 | :--- | :--- |
-| 🧠 **CPU по кластерам и GPU** | Малый / большой / Prime-кластер и Adreno GPU: плавные ползунки + нижняя шторка, нагрузка `%` и шкала частоты в реальном времени, предупреждение о высоком минимуме. Автоматически добавляет верхние ступени буста (2803 / 3014 МГц). |
-| 🎛️ **Быстрые профили** | 4 пресета в одно касание (**Эконом · Баланс · Игры · Макс**) + сохранение собственных профилей. Закреплённая нижняя панель **Сброс / Применить**. |
+| 🪟 **Интерфейс Glasmio Liquid Glass** | Стеклянная нижняя панель со сворачиванием при прокрутке, крупные заголовки, ползунки с преломлением, жидкое меню, выбор темы (Система/Светлая/Тёмная), Progressive Blur и снижение прозрачности. |
+| 🧠 **CPU по кластерам и GPU** | Малый / большой / Prime-кластер и Adreno GPU: `GlasmioSlider` + `GlasmioBottomSheet`, нагрузка `%` и шкала частоты в реальном времени, предупреждение о высоком минимуме. Автоматически добавляет верхние ступени буста (2803 / 3014 МГц). |
+| 🎛️ **Быстрые профили** | 4 пресета в одно касание (**Эконом · Баланс · Игры · Макс**) + сохранение собственных профилей. Всплывающая стеклянная панель **Применить** при несохранённых изменениях. |
 | 📊 **Монитор и графики 60с** | 4 цветовые температуры (CPU · GPU · корпус · батарея), мощность батареи (`Вт` / `мА` / `В`), 3 графика за 60 секунд на чистом Canvas, данные SoC / ОЗУ / uptime. |
 | 🪟 **Плавающий HUD поверх игр** | Компактный перетаскиваемый оверлей с температурами, ваттами, нагрузкой и частотами; двойное нажатие переключает **Компактный ↔ Подробный**. |
 | ⚡ **Шина памяти и Thermal Killer** | Частоты DDR · LLCC · L3, фиксация на максимуме и быстрое переключение режимов Thermal Killer (**🎮 Игры / 🔋 Экономия**) прямо в приложении. |
@@ -98,7 +100,7 @@
 
 ## 🛠️ Сборка из исходников
 
-Gradle не нужен — достаточно JDK 17+ и Android SDK (build-tools 36, platforms 36 + 28):
+Требуется JDK 17+ (или 21) и Android SDK (platform 37.2, build-tools 36):
 
 ```sh
 git clone https://github.com/huyzxr/OriginManager.git
@@ -106,7 +108,7 @@ cd OriginManager
 ./build.sh          # → dist/OriginManager-vX.Y.apk
 ```
 
-<sub>Конвейер сборки: <code>aapt2</code> → <code>javac</code> → <code>d8</code> → <code>apksigner</code>. При первом запуске <code>build.sh</code> автоматически создаст ключ подписи в <code>keystore/</code> (добавлено в <code>.gitignore</code>).</sub>
+<sub>Конвейер сборки: <code>./gradlew :app:assembleRelease</code> → <code>scripts/prune_sfcompose.py</code> (обрезка неиспользуемых SF Symbols и выравнивание 16 КБ) → <code>apksigner</code>. При первом запуске <code>build.sh</code> автоматически создаст ключ подписи в <code>keystore/</code> (добавлено в <code>.gitignore</code>).</sub>
 
 ## 👤 Автор
 

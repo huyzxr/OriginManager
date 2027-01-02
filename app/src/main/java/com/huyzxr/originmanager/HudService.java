@@ -306,7 +306,7 @@ public final class HudService extends Service {
 
         lineCompact.setText(tCpu + "°C · " + wStr + " · C" + cLoad + (hasGpu ? " · G" + gLoad : ""));
         line1.setText("CPU " + tCpu + "°  ·  GPU " + tGpu + "°  ·  " + I18n.t("t_bat") + " " + tBat + "°");
-        line1.setTextColor(UiKit.tempColor(t.tCpu, false, 0xFF5CE682, 0xFFFFB340, 0xFFFF5E57, 0xFFFFFFFF));
+        line1.setTextColor((Float.isNaN(t.tCpu) ? 0xFFFFFFFF : (t.tCpu < 52f ? 0xFF5CE682 : (t.tCpu < 68f ? 0xFFFFB340 : 0xFFFF5E57))));
         line2.setText("⚡ " + wStr + "  ·  CPU " + cLoad + (hasGpu ? "  ·  GPU " + gLoad : ""));
 
         StringBuilder sb = new StringBuilder();

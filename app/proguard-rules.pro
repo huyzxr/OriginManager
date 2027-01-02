@@ -1,0 +1,3 @@
+-keep class com.huyzxr.originmanager.HudService { *; }
+-keep class io.github.neoruaa.glasmio.** { *; }
+-dontwarn io.github.neoruaa.glasmio.**

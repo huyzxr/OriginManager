@@ -8,9 +8,10 @@
 [![下载量](https://img.shields.io/github/downloads/huyzxr/OriginManager/total?style=for-the-badge&color=2D6BFF&label=%E4%B8%8B%E8%BD%BD%E9%87%8F)](https://github.com/huyzxr/OriginManager/releases)
 [![许可证](https://img.shields.io/github/license/huyzxr/OriginManager?style=for-the-badge&color=B43CF0&label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](LICENSE)
 <br>
-![Android 11+](https://img.shields.io/badge/Android-11%2B-34C759?style=flat-square&logo=android&logoColor=white)
+![Android 12+](https://img.shields.io/badge/Android-12%2B-34C759?style=flat-square&logo=android&logoColor=white)
 ![Root](https://img.shields.io/badge/Root-SukiSU%20%7C%20KernelSU%20%7C%20Magisk-FF9500?style=flat-square)
-![体积](https://img.shields.io/badge/APK-~85%20KB-8E5CFF?style=flat-square)
+![体积](https://img.shields.io/badge/APK-~6.6%20MB-8E5CFF?style=flat-square)
+![UI](https://img.shields.io/badge/UI-Glasmio%20Liquid%20Glass-2D6BFF?style=flat-square)
 ![语言](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
 ### [⬇️ 下载最新 APK](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 介绍页面](https://huyzxr.github.io/OriginManager/?lang=zh) · [🧩 Thermal Killer 模块](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
@@ -19,7 +20,7 @@
 
 ---
 
-**OriginManager** 是专为已 root 的 vivo / iQOO（OriginOS · 骁龙）设备打造的**超轻量**调频与硬件监控应用。无广告，无第三方依赖库，体积仅约 **85 KB**。
+**OriginManager** 是专为已 root 的 vivo / iQOO（OriginOS · 骁龙）设备打造的 **iOS 27 Liquid Glass（[Glasmio](https://github.com/NEORUAA/Glasmio)）** 调频与硬件监控应用。无广告，精简 SF Symbols 后体积约 **6.6 MB**。
 
 > 📱 实测机型：**iQOO Z9 Turbo**（骁龙 8s Gen 3 · OriginOS · Android 16），使用 **SukiSU (KernelSU)**。
 
@@ -27,8 +28,9 @@
 
 | | |
 | :--- | :--- |
-| 🧠 **分簇 CPU 与 GPU 调控** | 小核 / 大核 / 超大核与 Adreno GPU：顺滑步进滑块 + 底部弹窗选择，实时负载百分比与频率条，高下限发热/耗电提醒，自动补全最高加速频点（如 2803 / 3014 MHz）。 |
-| 🎛️ **一键预设与自定义配置** | 4 套内置预设（**省电 · 流畅均衡 · 游戏 · 满血**）+ 保存/删除自定义配置；底部常驻 **默认 / 应用** 操作栏。 |
+| 🪟 **Glasmio Liquid Glass 界面** | 滚动自动折叠的液态玻璃底栏、大标题折叠、带折射镜头的滑块、液态变形菜单，支持跟随系统/浅色/深色、顶栏渐进模糊与降低透明度。 |
+| 🧠 **分簇 CPU 与 GPU 调控** | 小核 / 大核 / 超大核与 Adreno GPU：`GlasmioSlider` + `GlasmioBottomSheet`，实时负载百分比与频率条，高下限发热/耗电提醒，自动补全最高加速频点（如 2803 / 3014 MHz）。 |
+| 🎛️ **一键预设与自定义配置** | 4 套内置预设（**省电 · 流畅均衡 · 游戏 · 满血**）+ 保存/删除自定义配置；有未保存修改时底部自动浮出玻璃 **应用** 条。 |
 | 📊 **实时监控与 60 秒图表** | 4 项变色温度（CPU · GPU · 机身 · 电池）、实时功耗（`W` / `mA` / `V`）、3 张纯 Canvas 60 秒曲线图、SoC / 内存 / 运行时间信息。 |
 | 🪟 **游戏悬浮窗 HUD** | 小巧可拖动悬浮窗，实时显示温度、功耗、负载与频率；双击切换 **精简 ↔ 完整** 样式。 |
 | ⚡ **内存总线与 Thermal Killer** | 查看 DDR · LLCC · L3 频率并一键锁定最高频；应用内直接切换 Thermal Killer **🎮 游戏 / 🔋 省电** 模式。 |
@@ -98,7 +100,7 @@
 
 ## 🛠️ 从源码构建
 
-无需 Gradle —— 仅需 JDK 17+ 与 Android SDK（build-tools 36，platforms 36 + 28）：
+需要 JDK 17+（或 21）与 Android SDK（platform 37.2，build-tools 36）：
 
 ```sh
 git clone https://github.com/huyzxr/OriginManager.git
@@ -106,7 +108,7 @@ cd OriginManager
 ./build.sh          # → dist/OriginManager-vX.Y.apk
 ```
 
-<sub>构建流程：<code>aapt2</code> → <code>javac</code> → <code>d8</code> → <code>apksigner</code>。首次运行 <code>build.sh</code> 会自动在 <code>keystore/</code> 中生成签名密钥（已加入 <code>.gitignore</code>）。</sub>
+<sub>构建流程：<code>./gradlew :app:assembleRelease</code> → <code>scripts/prune_sfcompose.py</code>（精简 SF Symbols 并按 16 KB 对齐）→ <code>apksigner</code>。首次运行 <code>build.sh</code> 会自动在 <code>keystore/</code> 中生成签名密钥（已加入 <code>.gitignore</code>）。</sub>
 
 ## 👤 作者
 

@@ -8,9 +8,10 @@
 [![Lượt tải](https://img.shields.io/github/downloads/huyzxr/OriginManager/total?style=for-the-badge&color=2D6BFF&label=L%C6%B0%E1%BB%A3t%20t%E1%BA%A3i)](https://github.com/huyzxr/OriginManager/releases)
 [![Giấy phép](https://img.shields.io/github/license/huyzxr/OriginManager?style=for-the-badge&color=B43CF0&label=Gi%E1%BA%A5y%20ph%C3%A9p)](LICENSE)
 <br>
-![Android 11+](https://img.shields.io/badge/Android-11%2B-34C759?style=flat-square&logo=android&logoColor=white)
+![Android 12+](https://img.shields.io/badge/Android-12%2B-34C759?style=flat-square&logo=android&logoColor=white)
 ![Root](https://img.shields.io/badge/Root-SukiSU%20%7C%20KernelSU%20%7C%20Magisk-FF9500?style=flat-square)
-![Dung lượng](https://img.shields.io/badge/APK-~85%20KB-8E5CFF?style=flat-square)
+![Dung lượng](https://img.shields.io/badge/APK-~6.6%20MB-8E5CFF?style=flat-square)
+![UI](https://img.shields.io/badge/UI-Glasmio%20Liquid%20Glass-2D6BFF?style=flat-square)
 ![Ngôn ngữ](https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
 ### [⬇️ Tải APK mới nhất](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Trang giới thiệu](https://huyzxr.github.io/OriginManager/?lang=vi) · [🧩 Module Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
@@ -19,7 +20,7 @@
 
 ---
 
-**OriginManager** là app chỉnh xung nhịp và theo dõi phần cứng **siêu nhẹ** cho máy vivo / iQOO chạy OriginOS (Snapdragon) đã root. Không quảng cáo, không thư viện ngoài, chỉ khoảng **85 KB**.
+**OriginManager** là app chỉnh xung nhịp và theo dõi phần cứng phong cách **iOS 27 Liquid Glass ([Glasmio](https://github.com/NEORUAA/Glasmio))** cho máy vivo / iQOO chạy OriginOS (Snapdragon) đã root. Không quảng cáo, chỉ **~6.6 MB** (đã thu gọn kho SF Symbols).
 
 > 📱 Thử nghiệm trên **iQOO Z9 Turbo** (Snapdragon 8s Gen 3 · OriginOS · Android 16) với **SukiSU (KernelSU)**.
 
@@ -27,8 +28,9 @@
 
 | | |
 | :--- | :--- |
-| 🧠 **CPU & GPU trực quan** | Cụm tiết kiệm / hiệu năng / Prime & GPU Adreno: thanh trượt theo nấc xung + Bottom Sheet, `%` tải & thanh mức xung trực tiếp, cảnh báo khi kéo sàn quá cao. Tự bổ sung mức boost cao nhất (vd. 2803 / 3014 MHz). |
-| 🎛️ **Preset 1 chạm & hồ sơ** | 4 cấu hình nhanh (**Tiết kiệm · Mượt & Mát · Chơi game · Tối đa**) + lưu/xóa hồ sơ tự đặt. Thanh **Mặc định / Áp dụng** ghim cố định ở đáy màn hình. |
+| 🪟 **Giao diện Glasmio Liquid Glass** | Thanh điều hướng kính lỏng tự co gọn khi cuộn, tiêu đề lớn thu gọn, thanh trượt có ống kính khúc xạ, menu chuyển động lỏng, tuỳ chỉnh Sáng/Tối/Hệ thống, Progressive Blur & Giảm độ trong suốt. |
+| 🧠 **CPU & GPU trực quan** | Cụm tiết kiệm / hiệu năng / Prime & GPU Adreno: `GlasmioSlider` theo nấc xung + `GlasmioBottomSheet`, `%` tải & thanh mức xung trực tiếp, cảnh báo khi kéo sàn quá cao. Tự bổ sung mức boost cao nhất (vd. 2803 / 3014 MHz). |
+| 🎛️ **Preset 1 chạm & hồ sơ** | 4 cấu hình nhanh (**Tiết kiệm · Mượt & Mát · Chơi game · Tối đa**) + lưu/xóa hồ sơ tự đặt. Thanh kính nổi **Áp dụng** tự trồi lên ngay khi có thay đổi chưa lưu. |
 | 📊 **Theo dõi & biểu đồ 60s** | 4 ô nhiệt độ đổi màu (CPU · GPU · vỏ máy · pin), công suất pin trực tiếp (`W` / `mA` / `V`), 3 biểu đồ Sparkline 60 giây vẽ bằng Canvas thuần, thông tin SoC / RAM / uptime. |
 | 🪟 **HUD nổi chơi game** | Overlay gọn nhẹ hiển thị nhiệt độ, công suất `W`, `%` tải và xung nhịp; kéo thả tự do, chạm đúp để chuyển **Gọn ↔ Đầy đủ**. |
 | ⚡ **Bus bộ nhớ & Thermal Killer** | Xem tốc độ DDR · LLCC · L3, công tắc **khoá bus tối đa** và chuyển nhanh chế độ **🎮 Chơi game / 🔋 Tiết kiệm** của Thermal Killer ngay trong app. |
@@ -98,7 +100,7 @@ Không. App chỉ gọi GitHub API công khai để lấy avatar, thông tin tá
 
 ## 🛠️ Build từ mã nguồn
 
-Không cần Gradle — chỉ cần JDK 17+ và Android SDK (build-tools 36, platform 36 + 28):
+Cần JDK 17+ (hoặc 21) và Android SDK (platform 37.2, build-tools 36) — chạy 1 lệnh:
 
 ```sh
 git clone https://github.com/huyzxr/OriginManager.git
@@ -106,7 +108,7 @@ cd OriginManager
 ./build.sh          # → dist/OriginManager-vX.Y.apk
 ```
 
-<sub>Quy trình: <code>aapt2</code> → <code>javac</code> → <code>d8</code> → <code>apksigner</code>. Lần đầu <code>build.sh</code> tự tạo khóa ký trong <code>keystore/</code> (đã nằm trong <code>.gitignore</code>).</sub>
+<sub>Quy trình: <code>./gradlew :app:assembleRelease</code> → <code>scripts/prune_sfcompose.py</code> (thu gọn SF Symbols & căn lề 16 KB) → <code>apksigner</code>. Lần đầu <code>build.sh</code> tự tạo khóa ký trong <code>keystore/</code> (đã nằm trong <code>.gitignore</code>).</sub>
 
 ## 👤 Tác giả
 

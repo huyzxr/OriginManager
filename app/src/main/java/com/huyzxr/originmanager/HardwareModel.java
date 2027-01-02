@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.TreeSet;
 
 /** Quản lý cấu trúc phần cứng (CPU/GPU/Bus/Thermal/Battery), tính % tải CPU, Presets & Hồ sơ tự lưu. */
-final class HardwareModel {
+public final class HardwareModel {
     static final String CPUFREQ = "/sys/devices/system/cpu/cpufreq";
     static final String KGSL = "/sys/class/kgsl/kgsl-3d0";
     static final String MODDIR = "/data/adb/modules/vivo_iqoo_thermal_killer";
@@ -65,7 +65,7 @@ final class HardwareModel {
             "echo \"kern=$(uname -r 2>/dev/null)\"\n" +
             "while read a b; do case \"$a\" in cpu*) echo \"stat_$a $b\" ;; *) break ;; esac; done < /proc/stat 2>/dev/null\n";
 
-    static final class Cluster {
+    public static final class Cluster {
         String policy, cpus, gov;
         int[] cpuIds = new int[0];
         long[] freqs = new long[0];
@@ -79,7 +79,7 @@ final class HardwareModel {
         String selGov = "";
     }
 
-    static final class Telemetry {
+    public static final class Telemetry {
         final Map<String, Long> curFreqs = new HashMap<>();      // policy -> kHz
         final Map<String, Integer> clusterLoad = new HashMap<>();// policy -> 0..100
         int totalCpuLoad = -1;
@@ -96,7 +96,7 @@ final class HardwareModel {
         long uptimeSec = 0;
     }
 
-    static final class UserProfile {
+    public static final class UserProfile {
         String name;
         final Map<String, long[]> cpu = new HashMap<>();   // policy -> {max, min}
         final Map<String, String> gov = new HashMap<>();

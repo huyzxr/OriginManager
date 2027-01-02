@@ -8,9 +8,10 @@
 [![Downloads](https://img.shields.io/github/downloads/huyzxr/OriginManager/total?style=for-the-badge&color=2D6BFF)](https://github.com/huyzxr/OriginManager/releases)
 [![License](https://img.shields.io/github/license/huyzxr/OriginManager?style=for-the-badge&color=B43CF0)](LICENSE)
 <br>
-![Android 11+](https://img.shields.io/badge/Android-11%2B-34C759?style=flat-square&logo=android&logoColor=white)
+![Android 12+](https://img.shields.io/badge/Android-12%2B-34C759?style=flat-square&logo=android&logoColor=white)
 ![Root](https://img.shields.io/badge/Root-SukiSU%20%7C%20KernelSU%20%7C%20Magisk-FF9500?style=flat-square)
-![Size](https://img.shields.io/badge/APK-~85%20KB-8E5CFF?style=flat-square)
+![Size](https://img.shields.io/badge/APK-~6.6%20MB-8E5CFF?style=flat-square)
+![UI](https://img.shields.io/badge/UI-Glasmio%20Liquid%20Glass-2D6BFF?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
 ### [⬇️ Download latest APK](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Website](https://huyzxr.github.io/OriginManager/?lang=en) · [🧩 Thermal Killer module](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
@@ -19,7 +20,7 @@
 
 ---
 
-**OriginManager** is an **ultra-light** clock tuner and live hardware monitor for rooted vivo / iQOO phones running OriginOS (Snapdragon). No ads, no third-party libraries, only about **85 KB**.
+**OriginManager** is an **iOS 27 Liquid Glass ([Glasmio](https://github.com/NEORUAA/Glasmio))** clock tuner and live hardware monitor for rooted vivo / iQOO phones running OriginOS (Snapdragon). No ads, ~**6.6 MB** APK (with pruned SF Symbols).
 
 > 📱 Tested on **iQOO Z9 Turbo** (Snapdragon 8s Gen 3 · OriginOS · Android 16) with **SukiSU (KernelSU)**.
 
@@ -27,8 +28,9 @@
 
 | | |
 | :--- | :--- |
-| 🧠 **Per-cluster CPU & GPU** | Little / big / Prime clusters & Adreno GPU: smooth step sliders + OriginOS-style bottom sheet, live `%` load & clock bar, smart heat/drain warning for high floors. Auto-adds top boost steps (e.g. 2803 / 3014 MHz). |
-| 🎛️ **One-tap presets & profiles** | 4 built-in presets (**Saver · Smooth · Gaming · Max**) + save/delete custom profiles. Sticky **Default / Apply** bar at the bottom. |
+| 🪟 **Glasmio Liquid Glass UI** | Floating refracting bottom bar that collapses on scroll, collapsing large titles, refractive sliders, liquid morph menus, System/Light/Dark mode, Progressive Blur & Reduce Transparency toggles. |
+| 🧠 **Per-cluster CPU & GPU** | Little / big / Prime clusters & Adreno GPU: `GlasmioSlider` + `GlasmioBottomSheet`, live `%` load & clock bar, smart heat/drain warning for high floors. Auto-adds top boost steps (e.g. 2803 / 3014 MHz). |
+| 🎛️ **One-tap presets & profiles** | 4 built-in presets (**Saver · Smooth · Gaming · Max**) + save/delete custom profiles. Floating glass **Apply** pill rises automatically when changes are pending. |
 | 📊 **Live monitor & 60s charts** | Color-coded temperatures (CPU · GPU · skin · battery), live battery power (`W` / `mA` / `V`), 3 pure-Canvas 60s sparklines, SoC / RAM / uptime info. |
 | 🪟 **Floating gaming HUD** | Draggable overlay showing temps, watts, load & clocks; double-tap to switch **Compact ↔ Detailed**. |
 | ⚡ **Memory bus & Thermal Killer** | Live DDR · LLCC · L3 speeds, **lock bus at max**, plus one-tap **🎮 Gaming / 🔋 Power saving** Thermal Killer switcher right in the app. |
@@ -98,7 +100,7 @@ No. It only calls the public GitHub API to fetch the avatar, author info and lat
 
 ## 🛠️ Build from source
 
-No Gradle needed — just JDK 17+ and the Android SDK (build-tools 36, platforms 36 + 28):
+Requires JDK 17+ (or 21) and Android SDK (platform 37.2, build-tools 36):
 
 ```sh
 git clone https://github.com/huyzxr/OriginManager.git
@@ -106,7 +108,7 @@ cd OriginManager
 ./build.sh          # → dist/OriginManager-vX.Y.apk
 ```
 
-<sub>Pipeline: <code>aapt2</code> → <code>javac</code> → <code>d8</code> → <code>apksigner</code>. On first run <code>build.sh</code> creates a signing key in <code>keystore/</code> (git-ignored).</sub>
+<sub>Pipeline: <code>./gradlew :app:assembleRelease</code> → <code>scripts/prune_sfcompose.py</code> (prunes unused SF Symbols & 16 KB aligns) → <code>apksigner</code>. On first run <code>build.sh</code> creates a signing key in <code>keystore/</code> (git-ignored).</sub>
 
 ## 👤 Author
 

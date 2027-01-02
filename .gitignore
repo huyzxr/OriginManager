@@ -2,6 +2,10 @@
 keystore/
 *.jks
 *.keystore
+local.properties
 # Sản phẩm build (APK phát hành qua GitHub Releases)
+.gradle/
+.kotlin/
 build/
+app/build/
 dist/

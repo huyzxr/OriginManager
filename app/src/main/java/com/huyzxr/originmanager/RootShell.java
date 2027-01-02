@@ -7,7 +7,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 
 /** Một phiên "su" dùng chung (thread-safe) cho cả MainActivity và HudService. Chỉ gọi từ luồng nền. */
-final class RootShell {
+public final class RootShell {
     private static final String END = "__OM_END__";
     private static final RootShell SHARED = new RootShell();
 

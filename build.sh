@@ -1,27 +1,7 @@
 #!/bin/bash
-# Build OriginManager.apk không cần Gradle: aapt2 → javac → d8 → apksigner
+# Build OriginManager release APK (Jetpack Compose + Glasmio Liquid Glass, pruned SF Symbols)
 set -euo pipefail
 cd "$(dirname "$0")"
-SDK=${ANDROID_HOME:-/opt/antigem/android-sdk}
-BT=$SDK/build-tools/36.0.0
-JAR=$SDK/platforms/android-36/android.jar
-RES_JAR=$SDK/platforms/android-28/android.jar   # aapt2 2.19 (Debian) không đọc được bảng tài nguyên API 36
-VER_CODE=7
-VER_NAME=2.0
-OUT=build
-rm -rf "$OUT"; mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
-
-"$BT/aapt2" compile --dir res -o "$OUT/res.zip"
-"$BT/aapt2" link -I "$RES_JAR" --manifest AndroidManifest.xml -o "$OUT/unsigned.apk" "$OUT/res.zip" \
-  --java "$OUT/gen" --min-sdk-version 30 --target-sdk-version 36 \
-  --version-code $VER_CODE --version-name $VER_NAME --auto-add-overlay
-
-javac -source 11 -target 11 -nowarn -Xlint:-options -encoding UTF-8 -classpath "$JAR" -d "$OUT/classes" \
-  $(find src "$OUT/gen" -name '*.java')
-"$BT/d8" --release --min-api 30 --lib "$JAR" --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
-
-cp "$OUT/unsigned.apk" "$OUT/app.apk"
-(cd "$OUT/dex" && zip -q -X ../app.apk classes.dex)
 
 KS=keystore/originmanager.jks
 if [ ! -f "$KS" ]; then
@@ -31,8 +11,43 @@ if [ ! -f "$KS" ]; then
     -storepass "$(cat keystore/password.txt)" -keypass "$(cat keystore/password.txt)" \
     -dname "CN=OriginManager" >/dev/null 2>&1
 fi
+
+EXTRA_ARGS=()
+# Trên Ubuntu ARM64 chroot, /usr/bin/aapt2 (2.19-debian) không đọc được android-37.2/android.jar:
+# dùng aapt2 chính chủ AGP 9.5.1 qua qemu-x86_64 nếu máy hỗ trợ.
+if [ "$(uname -m)" = "aarch64" ] && [ -x /usr/bin/qemu-x86_64 ] && [ -d /usr/x86_64-linux-gnu ]; then
+  AAPT_DIR=".gradle/aapt2-qemu"
+  AAPT_BIN="$AAPT_DIR/aapt2.x86_64"
+  AAPT_WRAP="$AAPT_DIR/aapt2"
+  if [ ! -x "$AAPT_BIN" ]; then
+    mkdir -p "$AAPT_DIR"
+    curl -fsSL "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/9.5.1-16666295/aapt2-9.5.1-16666295-linux.jar" -o "$AAPT_DIR/aapt2.jar"
+    unzip -qo "$AAPT_DIR/aapt2.jar" aapt2 -d "$AAPT_DIR"
+    mv "$AAPT_DIR/aapt2" "$AAPT_BIN"
+    chmod +x "$AAPT_BIN"
+    rm -f "$AAPT_DIR/aapt2.jar"
+  fi
+  cat > "$AAPT_WRAP" <<EOF
+#!/bin/sh
+exec /usr/bin/qemu-x86_64 -L /usr/x86_64-linux-gnu "$(pwd)/$AAPT_BIN" "\$@"
+EOF
+  chmod +x "$AAPT_WRAP"
+  EXTRA_ARGS+=("-Pandroid.aapt2FromMavenOverride=$(pwd)/$AAPT_WRAP")
+fi
+
+./gradlew :app:assembleRelease --no-daemon --max-workers=2 "${EXTRA_ARGS[@]}"
+
+VER_NAME=$(grep -m1 'versionName =' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+RAW_APK="app/build/outputs/apk/release/app-release.apk"
+TMP_ALIGNED="app/build/outputs/apk/release/app-pruned-aligned.apk"
+SDK=${ANDROID_HOME:-/opt/antigem/android-sdk}
+BT="$SDK/build-tools/36.0.0"
+
+python3 scripts/prune_sfcompose.py "$RAW_APK" "$TMP_ALIGNED" app/src/main
 mkdir -p dist
 "$BT/apksigner" sign --ks "$KS" --ks-pass file:keystore/password.txt \
-  --out "dist/OriginManager-v$VER_NAME.apk" "$OUT/app.apk"
-"$BT/apksigner" verify --print-certs "dist/OriginManager-v$VER_NAME.apk" | head -2
-ls -la "dist/OriginManager-v$VER_NAME.apk"
+  --v4-signing-enabled false --out "dist/OriginManager-v$VER_NAME.apk" "$TMP_ALIGNED"
+rm -f "$TMP_ALIGNED"
+
+"$BT/apksigner" verify --verbose "dist/OriginManager-v$VER_NAME.apk"
+ls -lh "dist/OriginManager-v$VER_NAME.apk"
