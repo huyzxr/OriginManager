@@ -6,12 +6,18 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 
-/** Một phiên "su" dùng chung: gửi lệnh, đọc kết quả tới dấu kết thúc. Chỉ gọi từ luồng nền. */
+/** Một phiên "su" dùng chung (thread-safe) cho cả MainActivity và HudService. Chỉ gọi từ luồng nền. */
 final class RootShell {
     private static final String END = "__OM_END__";
+    private static final RootShell SHARED = new RootShell();
+
     private Process proc;
     private BufferedWriter in;
     private BufferedReader out;
+
+    static RootShell shared() {
+        return SHARED;
+    }
 
     synchronized boolean open() {
         if (alive()) return true;
@@ -25,6 +31,10 @@ final class RootShell {
         }
         close();
         return false;
+    }
+
+    synchronized boolean isAlive() {
+        return alive();
     }
 
     private boolean alive() {

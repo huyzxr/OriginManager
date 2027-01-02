@@ -10,7 +10,7 @@
 <br>
 ![Android 11+](https://img.shields.io/badge/Android-11%2B-34C759?style=flat-square&logo=android&logoColor=white)
 ![Root](https://img.shields.io/badge/Root-SukiSU%20%7C%20KernelSU%20%7C%20Magisk-FF9500?style=flat-square)
-![Size](https://img.shields.io/badge/APK-~49%20KB-8E5CFF?style=flat-square)
+![Size](https://img.shields.io/badge/APK-~85%20KB-8E5CFF?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
 ### [⬇️ Download latest APK](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Website](https://huyzxr.github.io/OriginManager/?lang=en) · [🧩 Thermal Killer module](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
@@ -19,7 +19,7 @@
 
 ---
 
-**OriginManager** is the **simplest** clock tuner for rooted vivo / iQOO phones running OriginOS (Snapdragon). One screen, no ads, no third-party libraries, only about **49 KB**.
+**OriginManager** is an **ultra-light** clock tuner and live hardware monitor for rooted vivo / iQOO phones running OriginOS (Snapdragon). No ads, no third-party libraries, only about **85 KB**.
 
 > 📱 Tested on **iQOO Z9 Turbo** (Snapdragon 8s Gen 3 · OriginOS · Android 16) with **SukiSU (KernelSU)**.
 
@@ -27,14 +27,13 @@
 
 | | |
 | :--- | :--- |
-| 🧠 **Per-cluster CPU** | Little / big / Prime clusters: live current clock, pick **Maximum · Minimum · Governor**. Adds the top boost step (e.g. 2803 / 3014 MHz) missing from `scaling_available_frequencies`. |
-| 🎮 **Adreno GPU** | Maximum / minimum from the GPU frequency table. |
-| ⚡ **Memory bus** | Live RAM (DDR), LLCC and L3 speeds. A **lock at maximum** switch for smoother frame pacing — no overclocking, stays within the chip's range. |
-| 🌡️ **Live temperatures** | CPU · GPU · skin · battery. |
+| 🧠 **Per-cluster CPU & GPU** | Little / big / Prime clusters & Adreno GPU: smooth step sliders + OriginOS-style bottom sheet, live `%` load & clock bar, smart heat/drain warning for high floors. Auto-adds top boost steps (e.g. 2803 / 3014 MHz). |
+| 🎛️ **One-tap presets & profiles** | 4 built-in presets (**Saver · Smooth · Gaming · Max**) + save/delete custom profiles. Sticky **Default / Apply** bar at the bottom. |
+| 📊 **Live monitor & 60s charts** | Color-coded temperatures (CPU · GPU · skin · battery), live battery power (`W` / `mA` / `V`), 3 pure-Canvas 60s sparklines, SoC / RAM / uptime info. |
+| 🪟 **Floating gaming HUD** | Draggable overlay showing temps, watts, load & clocks; double-tap to switch **Compact ↔ Detailed**. |
+| ⚡ **Memory bus & Thermal Killer** | Live DDR · LLCC · L3 speeds, **lock bus at max**, plus one-tap **🎮 Gaming / 🔋 Power saving** Thermal Killer switcher right in the app. |
 | ✅ **Safe apply** | Reads back after writing and reports any level held by the system; **Default** reopens the full range. |
-| 🌐 **4 languages** | Tiếng Việt · English · 中文 · Русский — switch instantly with 🌐, follows the system language by default. |
-| 👤 **Author & source** | Live GitHub avatar, update notification. |
-| 🌓 **Light / dark** | Follows the system theme. |
+| 🌐 **4 languages · Light / dark** | Tiếng Việt · English · 中文 · Русский (instant switch via 🌐), follows system theme, direct APK update button from GitHub. |
 
 ## 📸 Screenshots
 

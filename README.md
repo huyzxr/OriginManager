@@ -10,7 +10,7 @@
 <br>
 ![Android 11+](https://img.shields.io/badge/Android-11%2B-34C759?style=flat-square&logo=android&logoColor=white)
 ![Root](https://img.shields.io/badge/Root-SukiSU%20%7C%20KernelSU%20%7C%20Magisk-FF9500?style=flat-square)
-![Dung lượng](https://img.shields.io/badge/APK-~49%20KB-8E5CFF?style=flat-square)
+![Dung lượng](https://img.shields.io/badge/APK-~85%20KB-8E5CFF?style=flat-square)
 ![Ngôn ngữ](https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-VI%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20RU-30B0C7?style=flat-square)
 
 ### [⬇️ Tải APK mới nhất](https://github.com/huyzxr/OriginManager/releases/latest) · [🌐 Trang giới thiệu](https://huyzxr.github.io/OriginManager/?lang=vi) · [🧩 Module Thermal Killer](https://github.com/huyzxr/vivo-iqoo-thermal-killer)
@@ -19,7 +19,7 @@
 
 ---
 
-**OriginManager** là app chỉnh xung nhịp **đơn giản nhất** cho máy vivo / iQOO chạy OriginOS (Snapdragon) đã root. Một màn hình duy nhất, không quảng cáo, không thư viện ngoài, chỉ khoảng **49 KB**.
+**OriginManager** là app chỉnh xung nhịp và theo dõi phần cứng **siêu nhẹ** cho máy vivo / iQOO chạy OriginOS (Snapdragon) đã root. Không quảng cáo, không thư viện ngoài, chỉ khoảng **85 KB**.
 
 > 📱 Thử nghiệm trên **iQOO Z9 Turbo** (Snapdragon 8s Gen 3 · OriginOS · Android 16) với **SukiSU (KernelSU)**.
 
@@ -27,14 +27,13 @@
 
 | | |
 | :--- | :--- |
-| 🧠 **CPU theo từng cụm** | Cụm tiết kiệm / hiệu năng / Prime: xung hiện tại cập nhật mỗi giây, chọn **Tối đa · Tối thiểu · Governor**. Tự bổ sung mức boost cao nhất (vd. 2803 / 3014 MHz) vốn không có trong `scaling_available_frequencies`. |
-| 🎮 **GPU Adreno** | Tối đa / Tối thiểu theo bảng xung của GPU. |
-| ⚡ **Bus bộ nhớ** | Xem tốc độ RAM (DDR), bộ đệm LLCC và L3. Công tắc **khoá ở mức cao nhất** để khung hình đều hơn — không ép xung, vẫn trong dải chip cho phép. |
-| 🌡️ **Nhiệt độ trực tiếp** | CPU · GPU · vỏ máy · pin. |
+| 🧠 **CPU & GPU trực quan** | Cụm tiết kiệm / hiệu năng / Prime & GPU Adreno: thanh trượt theo nấc xung + Bottom Sheet, `%` tải & thanh mức xung trực tiếp, cảnh báo khi kéo sàn quá cao. Tự bổ sung mức boost cao nhất (vd. 2803 / 3014 MHz). |
+| 🎛️ **Preset 1 chạm & hồ sơ** | 4 cấu hình nhanh (**Tiết kiệm · Mượt & Mát · Chơi game · Tối đa**) + lưu/xóa hồ sơ tự đặt. Thanh **Mặc định / Áp dụng** ghim cố định ở đáy màn hình. |
+| 📊 **Theo dõi & biểu đồ 60s** | 4 ô nhiệt độ đổi màu (CPU · GPU · vỏ máy · pin), công suất pin trực tiếp (`W` / `mA` / `V`), 3 biểu đồ Sparkline 60 giây vẽ bằng Canvas thuần, thông tin SoC / RAM / uptime. |
+| 🪟 **HUD nổi chơi game** | Overlay gọn nhẹ hiển thị nhiệt độ, công suất `W`, `%` tải và xung nhịp; kéo thả tự do, chạm đúp để chuyển **Gọn ↔ Đầy đủ**. |
+| ⚡ **Bus bộ nhớ & Thermal Killer** | Xem tốc độ DDR · LLCC · L3, công tắc **khoá bus tối đa** và chuyển nhanh chế độ **🎮 Chơi game / 🔋 Tiết kiệm** của Thermal Killer ngay trong app. |
 | ✅ **Áp dụng an toàn** | Đọc lại sau khi ghi và báo mức nào bị hệ thống chặn; nút **Mặc định** mở lại toàn bộ dải xung. |
-| 🌐 **4 ngôn ngữ** | Tiếng Việt · English · 中文 · Русский — đổi ngay bằng nút 🌐, tự chọn theo ngôn ngữ máy. |
-| 👤 **Tác giả & nguồn** | Avatar GitHub tự đồng bộ, báo khi có bản mới. |
-| 🌓 **Sáng / tối** | Theo giao diện hệ thống. |
+| 🌐 **4 ngôn ngữ · Sáng/tối** | Tiếng Việt · English · 中文 · Русский (đổi ngay bằng 🌐), tự động theo giao diện sáng/tối hệ thống, tự báo và tải bản mới từ GitHub. |
 
 ## 📸 Ảnh chụp
 

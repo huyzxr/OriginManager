@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OriginManager — Chỉnh xung CPU · GPU · Bus bộ nhớ cho vivo / iQOO</title>
-<meta name="description" content="App chỉnh xung nhịp CPU, GPU và bus bộ nhớ đơn giản nhất cho vivo / iQOO chạy OriginOS (Snapdragon) đã root. ~49 KB, 4 ngôn ngữ, mã nguồn mở.">
+<meta name="description" content="App chỉnh xung nhịp CPU, GPU, bus bộ nhớ và theo dõi phần cứng siêu nhẹ cho vivo / iQOO chạy OriginOS (Snapdragon) đã root. ~85 KB, 4 ngôn ngữ, mã nguồn mở.">
 <meta name="theme-color" content="#5B47FF">
 <meta property="og:title" content="OriginManager">
 <meta property="og:description" content="Chỉnh xung CPU · GPU · Bus bộ nhớ cho vivo / iQOO (OriginOS, root).">
@@ -333,7 +333,7 @@ footer a:hover{color:var(--kicker)}
     <div>
       <span class="chip"><i></i><span id="ver-chip" data-i18n="chip">Mã nguồn mở · miễn phí</span></span>
       <h1>OriginManager</h1>
-      <p class="lead" data-i18n="lead">Chỉnh xung CPU, GPU và bus bộ nhớ đơn giản nhất cho vivo / iQOO chạy OriginOS. Một màn hình, không quảng cáo, chỉ ~49 KB.</p>
+      <p class="lead" data-i18n="lead">Chỉnh xung CPU, GPU, bus bộ nhớ, theo dõi công suất W, biểu đồ 60 giây và HUD nổi cho vivo / iQOO chạy OriginOS. Không quảng cáo, chỉ ~85 KB.</p>
       <div class="cta">
         <a class="btn primary" id="dl" href="https://github.com/huyzxr/OriginManager/releases/latest">⬇️ <span data-i18n="download">Tải APK</span> <small id="dl-meta"></small></a>
         <a class="btn ghost" href="https://github.com/huyzxr/OriginManager"><span data-i18n="source">Xem mã nguồn</span> ↗</a>
@@ -356,14 +356,14 @@ footer a:hover{color:var(--kicker)}
     <h2 data-i18n="h_feat">Mọi thứ bạn cần, trên một màn hình</h2>
     <p class="sub" data-i18n="p_feat">Không menu rườm rà, không quảng cáo. Mở app là thấy xung, chọn mức rồi bấm Áp dụng.</p>
     <div class="grid">
-      <div class="f"><div class="ic">🧠</div><h3 data-i18n="f1">CPU theo cụm</h3><p data-i18n="f1d">Tối đa · Tối thiểu · Governor cho từng cụm, xung hiện tại cập nhật mỗi giây.</p></div>
-      <div class="f"><div class="ic">🎮</div><h3 data-i18n="f2">GPU Adreno</h3><p data-i18n="f2d">Chọn dải xung GPU theo bảng xung thật của chip.</p></div>
-      <div class="f"><div class="ic">⚡</div><h3 data-i18n="f3">Bus bộ nhớ</h3><p data-i18n="f3d">Khoá DDR · LLCC · L3 ở mức cao nhất để khung hình đều hơn — không ép xung.</p></div>
-      <div class="f"><div class="ic">🌡️</div><h3 data-i18n="f4">Nhiệt độ trực tiếp</h3><p data-i18n="f4d">CPU, GPU, vỏ máy và pin ngay trên đầu màn hình.</p></div>
-      <div class="f"><div class="ic">✅</div><h3 data-i18n="f5">Áp dụng an toàn</h3><p data-i18n="f5d">Đọc lại sau khi ghi, báo mức bị hệ thống chặn. Chỉ thay đổi trong RAM.</p></div>
-      <div class="f"><div class="ic">🔝</div><h3 data-i18n="f6">Đủ mức boost</h3><p data-i18n="f6d">Tự bổ sung mức cao nhất (2803 / 3014 MHz) mà danh sách hệ thống bỏ sót.</p></div>
+      <div class="f"><div class="ic">🧠</div><h3 data-i18n="f1">CPU &amp; GPU trực quan</h3><p data-i18n="f1d">Slider theo nấc xung + Bottom Sheet, % tải trực tiếp và cảnh báo sàn xung cao.</p></div>
+      <div class="f"><div class="ic">🎛️</div><h3 data-i18n="f2">Preset &amp; hồ sơ</h3><p data-i18n="f2d">4 preset 1 chạm (Tiết kiệm · Mượt &amp; Mát · Chơi game · Tối đa) và lưu hồ sơ riêng.</p></div>
+      <div class="f"><div class="ic">⚡</div><h3 data-i18n="f3">Bus &amp; Thermal Killer</h3><p data-i18n="f3d">Khoá DDR · LLCC · L3 và chuyển nhanh 🎮 Chơi game / 🔋 Tiết kiệm ngay trong app.</p></div>
+      <div class="f"><div class="ic">📊</div><h3 data-i18n="f4">Biểu đồ &amp; công suất W</h3><p data-i18n="f4d">4 nhiệt độ đổi màu, công suất pin W/mA/V và 3 biểu đồ Sparkline 60 giây.</p></div>
+      <div class="f"><div class="ic">🪟</div><h3 data-i18n="f5">HUD nổi chơi game</h3><p data-i18n="f5d">Overlay kéo thả hiển thị nhiệt độ, công suất và xung nhịp; chạm đúp để thu gọn.</p></div>
+      <div class="f"><div class="ic">🔝</div><h3 data-i18n="f6">Đủ mức boost</h3><p data-i18n="f6d">Tự bổ sung mức cao nhất (2803 / 3014 MHz) và kiểm tra lại sau khi áp dụng.</p></div>
       <div class="f"><div class="ic">🌐</div><h3 data-i18n="f7">4 ngôn ngữ</h3><p data-i18n="f7d">Tiếng Việt · English · 中文 · Русский, đổi ngay không cần mở lại.</p></div>
-      <div class="f"><div class="ic">🪶</div><h3 data-i18n="f8">Siêu nhẹ</h3><p data-i18n="f8d">~49 KB, không thư viện ngoài, sáng / tối theo hệ thống.</p></div>
+      <div class="f"><div class="ic">🪶</div><h3 data-i18n="f8">Siêu nhẹ</h3><p data-i18n="f8d">~85 KB, không thư viện ngoài, sáng / tối theo hệ thống.</p></div>
     </div>
   </div>
 </section>
@@ -469,10 +469,10 @@ var TITLES = {
   ru: 'OriginManager — настройка частот CPU · GPU · шины памяти для vivo / iQOO'
 };
 var DESCS = {
-  vi: 'App chỉnh xung nhịp CPU, GPU và bus bộ nhớ đơn giản nhất cho vivo / iQOO chạy OriginOS (Snapdragon) đã root. ~49 KB, 4 ngôn ngữ, mã nguồn mở.',
-  en: 'The simplest CPU, GPU and memory-bus clock tuner for rooted vivo / iQOO phones on OriginOS (Snapdragon). ~49 KB, 4 languages, open source.',
-  zh: '专为已 root 的 vivo / iQOO（OriginOS · 骁龙）打造的极简 CPU、GPU 与内存总线调频工具。约 49 KB，支持 4 种语言，开源免费。',
-  ru: 'Самый простой регулятор частот CPU, GPU и шины памяти для vivo / iQOO с OriginOS (Snapdragon) и root. ~49 КБ, 4 языка, открытый исходный код.'
+  vi: 'App chỉnh xung nhịp CPU, GPU, bus bộ nhớ và theo dõi phần cứng siêu nhẹ cho vivo / iQOO chạy OriginOS (Snapdragon) đã root. ~85 KB, 4 ngôn ngữ, mã nguồn mở.',
+  en: 'Ultra-light CPU, GPU, memory-bus clock tuner & live hardware monitor for rooted vivo / iQOO phones on OriginOS (Snapdragon). ~85 KB, 4 languages, open source.',
+  zh: '专为已 root 的 vivo / iQOO（OriginOS · 骁龙）打造的超轻量 CPU、GPU、内存总线调频与监控工具。约 85 KB，支持 4 种语言，开源免费。',
+  ru: 'Сверхлёгкий регулятор частот CPU, GPU, шины памяти и монитор железа для vivo / iQOO с OriginOS (Snapdragon) и root. ~85 КБ, 4 языка, открытый исходный код.'
 };
 var THEME_TIP = {
   vi: 'Đổi giao diện sáng / tối',
@@ -486,21 +486,21 @@ var I18N = {
   en: {
     nav_features:'Features', nav_shots:'Screenshots', nav_module:'Module', nav_install:'Install', nav_faq:'FAQ',
     chip:'Open source · free',
-    lead:'The simplest CPU, GPU and memory-bus clock tuner for vivo / iQOO phones on OriginOS. One screen, no ads, only ~49 KB.',
+    lead:'Ultra-light CPU, GPU, memory-bus clock tuner, live wattage charts & floating HUD for vivo / iQOO on OriginOS. No ads, only ~85 KB.',
     download:'Download APK', source:'View source', m_ver:'Version', m_dl:'Downloads', m_star:'GitHub stars',
     k_shot:'Screenshots', h_shot:'The real thing on an iQOO Z9 Turbo', p_shot:'Captured on the device: Snapdragon 8s Gen 3 · OriginOS · Android 16.',
     sh1:'Per-cluster CPU', sh1d:'Live clocks · temperatures · governor',
     sh2:'GPU & memory bus', sh2d:'Lock DDR · LLCC · L3 at maximum',
-    k_feat:'Features', h_feat:'Everything you need, on one screen',
-    p_feat:'No cluttered menus, no ads. Open the app, see your clocks, pick a level and tap Apply.',
-    f1:'Per-cluster CPU', f1d:'Maximum · Minimum · Governor for each cluster, live clock every second.',
-    f2:'Adreno GPU', f2d:'Pick the GPU range from the chip\'s real frequency table.',
-    f3:'Memory bus', f3d:'Lock DDR · LLCC · L3 at maximum for smoother frame pacing — no overclocking.',
-    f4:'Live temperatures', f4d:'CPU, GPU, skin and battery right at the top.',
-    f5:'Safe apply', f5d:'Reads back after writing and reports levels held by the system. RAM-only changes.',
-    f6:'All boost steps', f6d:'Adds the top step (2803 / 3014 MHz) the system list leaves out.',
+    k_feat:'Features', h_feat:'Everything you need, fast & clean',
+    p_feat:'No ads, no bloat. Pick a preset or drag sliders, monitor live power & charts, and tap Apply.',
+    f1:'CPU & GPU sliders', f1d:'Step sliders + bottom sheet picker, live % load bars and smart high-floor warnings.',
+    f2:'Presets & profiles', f2d:'4 one-tap presets (Saver · Smooth · Gaming · Max) plus custom saved profiles.',
+    f3:'Bus & Thermal Killer', f3d:'Lock DDR · LLCC · L3 and switch Thermal Killer 🎮 Gaming / 🔋 Saver in-app.',
+    f4:'60s charts & watts', f4d:'Color-coded temps, live battery W/mA/V and 3 pure-Canvas sparkline charts.',
+    f5:'Floating gaming HUD', f5d:'Draggable overlay with temps, watts & clocks; double-tap to collapse.',
+    f6:'All boost steps', f6d:'Adds top boost steps (2803 / 3014 MHz) and verifies after applying.',
     f7:'4 languages', f7d:'Tiếng Việt · English · 中文 · Русский, switch instantly.',
-    f8:'Ultra light', f8d:'~49 KB, no third-party libraries, light / dark with the system.',
+    f8:'Ultra light', f8d:'~85 KB, no third-party libraries, light / dark with the system.',
     k_mod:'Better together', h_mod:'Strongest with Thermal Killer',
     p_mod:'The vivo/iQOO Thermal Killer module (v2.9.14+) disables vivo\'s throttling and keeps exactly the clocks you choose in OriginManager.',
     c_no:'Without the module', c_no1:'vivo (PEM, FAS, thermal…) may pull clocks back', c_no2:'Lost after a reboot', c_no3:'Bus lock lasts until reboot',
@@ -520,21 +520,21 @@ var I18N = {
   zh: {
     nav_features:'功能特性', nav_shots:'界面截图', nav_module:'配套模块', nav_install:'安装步骤', nav_faq:'常见问题',
     chip:'开源 · 免费',
-    lead:'专为 vivo / iQOO（OriginOS）打造的极简 CPU、GPU 与内存总线调频应用。单页操作，无广告，仅约 49 KB。',
+    lead:'专为 vivo / iQOO（OriginOS）打造的超轻量 CPU、GPU、内存总线调频与实时监控应用，含 60 秒图表与悬浮 HUD。无广告，仅约 85 KB。',
     download:'下载 APK', source:'查看源码', m_ver:'最新版本', m_dl:'总下载量', m_star:'GitHub 星标',
     k_shot:'界面截图', h_shot:'iQOO Z9 Turbo 实机界面', p_shot:'真机实拍：骁龙 8s Gen 3 · OriginOS · Android 16。',
     sh1:'分核心簇 CPU', sh1d:'实时频率 · 实时温度 · 调速器',
     sh2:'GPU 与内存总线', sh2d:'将 DDR · LLCC · L3 锁定在最高频率',
-    k_feat:'功能特性', h_feat:'所需一切，尽在一屏',
-    p_feat:'没有繁杂菜单，没有广告。打开即看实时频率，选好档位点“应用”即可。',
-    f1:'分簇调控 CPU', f1d:'为小核 / 大核 / 超大核分别设置最高、最低频率与调速器，每秒刷新实时频率。',
-    f2:'Adreno GPU', f2d:'直接按芯片真实频表选择 GPU 最高与最低频率范围。',
-    f3:'内存总线', f3d:'一键将 DDR · LLCC · L3 锁定在最高频率，帧率更稳定——非超频，安全可靠。',
-    f4:'实时温度', f4d:'页面顶部实时显示 CPU、GPU、机身和电池温度。',
-    f5:'安全应用', f5d:'写入后自动回读校验，提示被系统限制的档位。所有修改仅在内存中生效。',
-    f6:'补全最高档位', f6d:'自动补全系统列表中遗漏的最高加速频点（如 2803 / 3014 MHz）。',
+    k_feat:'功能特性', h_feat:'轻快强大，一应俱全',
+    p_feat:'无广告不臃肿。一键切换预设或拖动滑块，实时查看功耗曲线，点底部“应用”即生效。',
+    f1:'CPU 与 GPU 滑块', f1d:'步进滑块 + 底部弹窗，实时显示负载百分比与高下限发热提醒。',
+    f2:'快捷预设与配置', f2d:'4 套内置预设（省电 · 流畅均衡 · 游戏 · 满血）及自定义配置保存。',
+    f3:'总线与 Thermal Killer', f3d:'锁定 DDR · LLCC · L3，应用内一键切换 Thermal Killer 游戏/省电模式。',
+    f4:'60 秒图表与功耗', f4d:'变色温度面板、实时 W/mA/V 功耗与 3 张纯 Canvas 曲线图。',
+    f5:'游戏悬浮窗 HUD', f5d:'可拖动悬浮窗显示温度、功耗与频率，双击折叠切换精简样式。',
+    f6:'补全最高档位', f6d:'自动补全最高加速频点（2803 / 3014 MHz）并在写入后回读校验。',
     f7:'4 种语言', f7d:'Tiếng Việt · English · 中文 · Русский，应用内即时切换无需重启。',
-    f8:'极致轻量', f8d:'仅约 49 KB，零第三方依赖，自动跟随系统浅色 / 深色主题。',
+    f8:'极致轻量', f8d:'仅约 85 KB，零第三方依赖，自动跟随系统浅色 / 深色主题。',
     k_mod:'强强联合', h_mod:'搭配 Thermal Killer 发挥全力',
     p_mod:'搭配 vivo/iQOO Thermal Killer 模块（v2.9.14+）可关闭 vivo 限频机制，持久保持你在 OriginManager 中选定的频率。',
     c_no:'未安装模块', c_no1:'vivo（PEM、FAS、温控等）可能会把频率拉回', c_no2:'重启手机后恢复默认', c_no3:'总线锁定仅保持到重启前',
@@ -554,21 +554,21 @@ var I18N = {
   ru: {
     nav_features:'Возможности', nav_shots:'Скриншоты', nav_module:'Модуль', nav_install:'Установка', nav_faq:'Вопросы',
     chip:'Открытый код · бесплатно',
-    lead:'Самый простой регулятор частот CPU, GPU и шины памяти для vivo / iQOO на OriginOS. Один экран, без рекламы, всего ~49 КБ.',
+    lead:'Сверхлёгкий регулятор частот CPU, GPU, шины памяти, графики 60с и игровой HUD для vivo / iQOO на OriginOS. Без рекламы, всего ~85 КБ.',
     download:'Скачать APK', source:'Исходный код', m_ver:'Версия', m_dl:'Загрузки', m_star:'Звёзды GitHub',
     k_shot:'Скриншоты', h_shot:'Реальный интерфейс на iQOO Z9 Turbo', p_shot:'Снято на устройстве: Snapdragon 8s Gen 3 · OriginOS · Android 16.',
     sh1:'CPU по кластерам', sh1d:'Живые частоты · температуры · регулятор',
     sh2:'GPU и шина памяти', sh2d:'Фиксация DDR · LLCC · L3 на максимуме',
-    k_feat:'Возможности', h_feat:'Всё нужное — на одном экране',
-    p_feat:'Никаких лишних меню и рекламы. Откройте приложение, посмотрите частоты, выберите уровень и нажмите «Применить».',
-    f1:'CPU по кластерам', f1d:'Максимум · Минимум · Регулятор для каждого кластера, текущая частота каждую секунду.',
-    f2:'GPU Adreno', f2d:'Выбор диапазона частот GPU по реальной таблице чипа.',
-    f3:'Шина памяти', f3d:'Фиксация DDR · LLCC · L3 на максимуме для ровного фреймтайма — без разгона.',
-    f4:'Температуры в реальном времени', f4d:'CPU, GPU, корпус и батарея прямо вверху экрана.',
-    f5:'Безопасное применение', f5d:'Перечитывает значения после записи и показывает ограничения системы. Изменения только в ОЗУ.',
-    f6:'Все ступени буста', f6d:'Добавляет верхние частоты (2803 / 3014 МГц), которых нет в системном списке.',
+    k_feat:'Возможности', h_feat:'Всё нужное — быстро и удобно',
+    p_feat:'Без рекламы и лишнего веса. Выберите профиль или сдвиньте ползунок, следите за мощностью и нажмите «Применить».',
+    f1:'Ползунки CPU и GPU', f1d:'Плавные ползунки + нижняя шторка, нагрузка % и предупреждения о высоком минимуме.',
+    f2:'Профили и пресеты', f2d:'4 пресета в касание (Эконом · Баланс · Игры · Макс) и свои профили.',
+    f3:'Шина и Thermal Killer', f3d:'Фиксация DDR · LLCC · L3 и переключение 🎮 Игры / 🔋 Экономия внутри приложения.',
+    f4:'Графики 60с и Вт', f4d:'Цветовые температуры, мощность батареи Вт/мА/В и 3 графика на Canvas.',
+    f5:'Плавающий HUD', f5d:'Перетаскиваемый оверлей поверх игр с температурами, ваттами и частотами.',
+    f6:'Все ступени буста', f6d:'Добавляет верхние частоты (2803 / 3014 МГц) и проверяет запись после применения.',
     f7:'4 языка', f7d:'Tiếng Việt · English · 中文 · Русский — мгновенное переключение без перезапуска.',
-    f8:'Сверхлёгкое', f8d:'~49 КБ, без сторонних библиотек, светлая и тёмная тема по системе.',
+    f8:'Сверхлёгкое', f8d:'~85 КБ, без сторонних библиотек, светлая и тёмная тема по системе.',
     k_mod:'Вместе лучше', h_mod:'Максимум возможностей с Thermal Killer',
     p_mod:'Модуль vivo/iQOO Thermal Killer (v2.9.14+) отключает троттлинг vivo и удерживает именно те частоты, что вы выбрали в OriginManager.',
     c_no:'Без модуля', c_no1:'vivo (PEM, FAS, thermal…) может вернуть частоты обратно', c_no2:'Сбрасывается после перезагрузки', c_no3:'Фиксация шины действует только до перезагрузки',

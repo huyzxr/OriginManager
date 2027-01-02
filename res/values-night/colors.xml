@@ -3,10 +3,13 @@
     <color name="bg">#000000</color>
     <color name="card">#1C1C1E</color>
     <color name="t1">#FFFFFF</color>
-    <color name="t2">#8E8E93</color>
+    <color name="t2">#98989F</color>
     <color name="accent">#0A84FF</color>
     <color name="ok">#30D158</color>
     <color name="warn">#FF9F0A</color>
     <color name="bad">#FF453A</color>
     <color name="field">#2C2C2E</color>
+    <color name="purple">#9D85FF</color>
+    <color name="divider">#22FFFFFF</color>
+    <color name="nav_bg">#F5161618</color>
 </resources>

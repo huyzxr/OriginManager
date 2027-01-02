@@ -17,6 +17,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -35,14 +36,14 @@ import java.util.concurrent.Executors;
 /**
  * Thẻ "Tác giả" + "Nguồn GitHub" lấy trực tiếp từ GitHub.
  * Tự đồng bộ mỗi 5 phút và mỗi lần mở lại app; dùng ETag (304 không tính vào giới hạn API);
- * lưu tạm JSON + avatar để vẫn hiện khi mất mạng.
+ * lưu tạm JSON + avatar để vẫn hiện khi mất mạng; hỗ trợ tải nhanh APK bản mới nếu có.
  */
 final class About {
     static final String OWNER = "huyzxr";
     static final String REPO = "OriginManager";
     static final String MODULE_REPO = "vivo-iqoo-thermal-killer";
     private static final long PERIOD_MS = 5 * 60 * 1000;
-    private static final int[] BRAND = {0xFF2D6BFF, 0xFF6A45FF, 0xFFB43CF0};   // cùng màu icon app
+    private static final int[] BRAND = {0xFF2D6BFF, 0xFF6A45FF, 0xFFB43CF0};
     private static final int C_PURPLE = 0xFF8E5CFF;
 
     private final MainActivity a;
@@ -50,7 +51,7 @@ final class About {
     private final ExecutorService net = Executors.newSingleThreadExecutor();
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final File avatarFile;
-    private final String installed;
+    final String installed;
 
     private JSONObject user, repo, release, module;
     private Bitmap avatar;
@@ -60,7 +61,7 @@ final class About {
     // view của lần dựng gần nhất
     private ImageView vAvatar;
     private TextView vInitial, vName, vLogin, vBio, vRepos, vFollowers, vFollowing;
-    private TextView vRepo, vRel, vRelBadge, vModule, vSync;
+    private TextView vRepo, vRel, vRelBadge, vModule, vSync, vDownloadBtn;
 
     About(MainActivity activity) {
         a = activity;
@@ -148,7 +149,6 @@ final class About {
         return c;
     }
 
-    /** Trả JSON mới hoặc bản lưu (khi 304 / lỗi mạng); null nếu chưa từng có. */
     private JSONObject fetchJson(String key, String url) {
         try {
             HttpURLConnection c = open(url, prefs.getString(key + "_etag", null));
@@ -160,7 +160,7 @@ final class About {
                 return new JSONObject(body);
             }
             c.disconnect();
-            if (code == 404) {               // vd. chưa có bản phát hành
+            if (code == 404) {
                 prefs.edit().remove(key).remove(key + "_etag").apply();
                 return new JSONObject();
             }
@@ -186,7 +186,7 @@ final class About {
             c.disconnect();
         } catch (Exception ignored) {
         }
-        return null;   // 304 / lỗi → giữ ảnh đang có
+        return null;
     }
 
     private static byte[] readAll(InputStream in) throws Exception {
@@ -207,7 +207,6 @@ final class About {
 
     // ------------------------------------------------------------ giao diện
 
-    /** Dựng 2 thẻ (gọi lại mỗi khi màn hình chính dựng lại / đổi ngôn ngữ). */
     void addTo(LinearLayout content) {
         content.addView(authorCard());
         content.addView(sourceCard());
@@ -221,11 +220,9 @@ final class About {
         card.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
         card.setClipToOutline(true);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-1, -2);
-        clp.topMargin = a.px(8);
         clp.bottomMargin = a.px(12);
         card.setLayoutParams(clp);
 
-        // dải gradient + nhãn
         FrameLayout banner = new FrameLayout(a);
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, BRAND);
         banner.setBackground(g);
@@ -244,7 +241,6 @@ final class About {
         card.setClipChildren(false);
         card.addView(body);
 
-        // avatar (viền màu thẻ, nằm đè lên dải) + nút GitHub bên phải
         LinearLayout top = new LinearLayout(a);
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.BOTTOM);
@@ -328,6 +324,16 @@ final class About {
         vRepo = link(card, "📦", a.cAccent, I18n.t("src_app"), "https://github.com/" + OWNER + "/" + REPO, false);
         vRel = link(card, "🏷️", a.cOk, I18n.t("src_release"), "https://github.com/" + OWNER + "/" + REPO + "/releases", true);
         vModule = link(card, "🧩", C_PURPLE, I18n.t("src_module"), "https://github.com/" + OWNER + "/" + MODULE_REPO, true);
+
+        vDownloadBtn = a.text("", 14, 0xFFFFFFFF, true);
+        vDownloadBtn.setGravity(Gravity.CENTER);
+        vDownloadBtn.setBackground(a.roundRect(a.cOk, 13));
+        vDownloadBtn.setPadding(a.px(14), a.px(11), a.px(14), a.px(11));
+        vDownloadBtn.setVisibility(View.GONE);
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(-1, -2);
+        dlp.topMargin = a.px(10);
+        card.addView(vDownloadBtn, dlp);
+
         vSync = a.text("", 12, a.cT2, false);
         vSync.setPadding(0, a.px(12), 0, 0);
         card.addView(vSync);
@@ -411,14 +417,41 @@ final class About {
             String tag = release.optString("tag_name");
             vRel.setText(I18n.t("rel_line", "tag", tag, "date", shortDate(release.optString("published_at")), "v", installed)
                     .replace(" ·  · ", " · "));
-            vRelBadge.setVisibility(newer(tag, installed) ? View.VISIBLE : View.GONE);
+            boolean hasUpdate = newer(tag, installed);
+            vRelBadge.setVisibility(hasUpdate ? View.VISIBLE : View.GONE);
+            if (vDownloadBtn != null) {
+                if (hasUpdate) {
+                    String dlUrl = findApkAssetUrl(release);
+                    vDownloadBtn.setText(I18n.t("dl_update", "tag", tag));
+                    vDownloadBtn.setVisibility(View.VISIBLE);
+                    vDownloadBtn.setOnClickListener(v -> openUrl(dlUrl));
+                } else {
+                    vDownloadBtn.setVisibility(View.GONE);
+                }
+            }
         } else {
             vRel.setText(release == null ? I18n.t("loading") : I18n.t("rel_none", "v", installed));
             vRelBadge.setVisibility(View.GONE);
+            if (vDownloadBtn != null) vDownloadBtn.setVisibility(View.GONE);
         }
         vSync.setText(syncedAt == 0 ? I18n.t("sync_never")
                 : "● " + I18n.t("sync_at", "t", new SimpleDateFormat("HH:mm · dd/MM", Locale.US).format(new Date(syncedAt))));
         vSync.setTextColor(syncedAt == 0 ? a.cT2 : a.cOk);
+    }
+
+    private static String findApkAssetUrl(JSONObject rel) {
+        JSONArray assets = rel.optJSONArray("assets");
+        if (assets != null) {
+            for (int i = 0; i < assets.length(); i++) {
+                JSONObject it = assets.optJSONObject(i);
+                if (it != null) {
+                    String u = it.optString("browser_download_url", "");
+                    if (u.endsWith(".apk")) return u;
+                }
+            }
+        }
+        String html = rel.optString("html_url", "");
+        return html.isEmpty() ? "https://github.com/" + OWNER + "/" + REPO + "/releases/latest" : html;
     }
 
     private static void setChip(TextView t, String s) {
@@ -445,7 +478,6 @@ final class About {
         }
     }
 
-    /** "v1.4" > "1.3"? */
     static boolean newer(String tag, String cur) {
         int[] x = ver(tag), y = ver(cur);
         for (int i = 0; i < Math.max(x.length, y.length); i++) {
